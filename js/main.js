@@ -214,6 +214,144 @@
     }
   }
 
+  /* ---------- Ana sayfa: etkileşimli sinyal ---------- */
+
+  /**
+   * Durağan sinyal görselinin yerine aynı FM sinyalini SVG olarak çizer.
+   * İmleç üzerindeyken dalga akar, imlecin yakınında genliği artar ve imlece doğru eğilir.
+   */
+  function initInteractiveSignal() {
+    const signalFigure = document.querySelector(".signal");
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!signalFigure || prefersReducedMotion) {
+      return;
+    }
+
+    const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+    const VIEW_WIDTH = 1200;
+    const VIEW_HEIGHT = 220;
+    const CENTER_Y = VIEW_HEIGHT / 2;
+    const BASE_AMPLITUDE = 78;
+    const HOVER_AMPLITUDE_BOOST = 18;
+    const HOVER_BEND_RATIO = 0.25;
+    const INFLUENCE_RADIUS = 130;
+    const SAMPLE_STEP = 2;
+    const FLOW_SPEED = 3.2;
+    const EASING_RATE = 7;
+
+    const svgElement = document.createElementNS(SVG_NAMESPACE, "svg");
+    svgElement.setAttribute("class", "signal-canvas");
+    svgElement.setAttribute("viewBox", "0 0 " + VIEW_WIDTH + " " + VIEW_HEIGHT);
+    svgElement.setAttribute("role", "img");
+    svgElement.setAttribute("aria-label", translate("hero.figureAlt"));
+    svgElement.setAttribute("data-i18n-aria-label", "hero.figureAlt");
+
+    const axisLine = document.createElementNS(SVG_NAMESPACE, "line");
+    axisLine.setAttribute("class", "signal-axis");
+    axisLine.setAttribute("x1", "0");
+    axisLine.setAttribute("y1", String(CENTER_Y));
+    axisLine.setAttribute("x2", String(VIEW_WIDTH));
+    axisLine.setAttribute("y2", String(CENTER_Y));
+
+    const waveLine = document.createElementNS(SVG_NAMESPACE, "polyline");
+    waveLine.setAttribute("class", "signal-wave");
+
+    svgElement.append(axisLine, waveLine);
+
+    // Hedef değerler imleçten gelir; geçerli değerler her karede hedefe yumuşakça yaklaşır.
+    const pointer = { targetX: VIEW_WIDTH / 2, targetY: CENTER_Y, x: VIEW_WIDTH / 2, y: CENTER_Y };
+    let targetStrength = 0;
+    let strength = 0;
+    let flowPhase = 0;
+    let lastFrameTime = 0;
+    let animationFrameId = 0;
+
+    function drawWave() {
+      const points = [];
+      for (let x = 0; x <= VIEW_WIDTH; x += SAMPLE_STEP) {
+        const progress = x / VIEW_WIDTH;
+        const distance = x - pointer.x;
+        const influence =
+          strength * Math.exp(-(distance * distance) / (2 * INFLUENCE_RADIUS * INFLUENCE_RADIUS));
+        const phase =
+          2 * Math.PI * 20 * progress + 8 * Math.sin(2 * Math.PI * 2 * progress) - flowPhase;
+        const amplitude = BASE_AMPLITUDE + HOVER_AMPLITUDE_BOOST * influence;
+        const bend = (pointer.y - CENTER_Y) * HOVER_BEND_RATIO * influence;
+        const y = CENTER_Y + bend - amplitude * Math.sin(phase);
+        points.push(x + "," + y.toFixed(1));
+      }
+      waveLine.setAttribute("points", points.join(" "));
+    }
+
+    function animate(frameTime) {
+      const elapsedSeconds = lastFrameTime ? Math.min((frameTime - lastFrameTime) / 1000, 0.1) : 1 / 60;
+      lastFrameTime = frameTime;
+
+      // Yumuşatma kare sayısına değil geçen süreye bağlıdır; her ekran hızında aynı hissi verir.
+      const easing = 1 - Math.exp(-EASING_RATE * elapsedSeconds);
+      strength += (targetStrength - strength) * easing;
+      pointer.x += (pointer.targetX - pointer.x) * easing;
+      pointer.y += (pointer.targetY - pointer.y) * easing;
+      flowPhase += FLOW_SPEED * strength * elapsedSeconds;
+      drawWave();
+
+      const isSettled = targetStrength === 0 && strength < 0.002;
+      if (isSettled) {
+        strength = 0;
+        drawWave();
+        animationFrameId = 0;
+        lastFrameTime = 0;
+        return;
+      }
+      animationFrameId = window.requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (!animationFrameId) {
+        animationFrameId = window.requestAnimationFrame(animate);
+      }
+    }
+
+    function updatePointerTarget(event) {
+      const bounds = svgElement.getBoundingClientRect();
+      if (bounds.width === 0 || bounds.height === 0) {
+        return;
+      }
+      pointer.targetX = ((event.clientX - bounds.left) / bounds.width) * VIEW_WIDTH;
+      pointer.targetY = ((event.clientY - bounds.top) / bounds.height) * VIEW_HEIGHT;
+    }
+
+    svgElement.addEventListener("pointerenter", function (event) {
+      updatePointerTarget(event);
+      // İlk girişte dalga imlecin bulunduğu yerden kabarmaya başlar.
+      if (strength < 0.01) {
+        pointer.x = pointer.targetX;
+        pointer.y = pointer.targetY;
+      }
+      targetStrength = 1;
+      startAnimation();
+    });
+
+    svgElement.addEventListener("pointermove", function (event) {
+      updatePointerTarget(event);
+      targetStrength = 1;
+      startAnimation();
+    });
+
+    function releasePointer() {
+      targetStrength = 0;
+      startAnimation();
+    }
+
+    svgElement.addEventListener("pointerleave", releasePointer);
+    svgElement.addEventListener("pointercancel", releasePointer);
+
+    drawWave();
+    signalFigure.prepend(svgElement);
+    signalFigure.classList.add("is-interactive");
+  }
+
   /* ---------- Özgeçmiş sayfası ---------- */
 
   function formatCertificateDate(isoDate) {
@@ -627,6 +765,7 @@
   initThemeToggle();
   initMobileMenu();
   initPortrait();
+  initInteractiveSignal();
   initResumePage();
   initContactForm();
 })();

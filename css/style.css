@@ -573,6 +573,34 @@ textarea:focus-visible,
   display: block;
 }
 
+/* JavaScript etkinken durağan görsellerin yerini etkileşimli SVG alır. */
+.signal.is-interactive .signal-image {
+  display: none;
+}
+
+.signal-canvas {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.signal-wave {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signal-axis {
+  stroke: var(--color-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 8;
+  opacity: 0.45;
+}
+
 .signal-caption {
   margin-top: var(--space-3);
   font-family: var(--font-mono);
