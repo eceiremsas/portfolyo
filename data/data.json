@@ -1,0 +1,79 @@
+{
+  "experience": [
+    {
+      "role": { "tr": "IT Stajyeri", "en": "IT Intern" },
+      "company": "EPSAN FZ Kimya Plastik San. ve Tic. A.Ş.",
+      "location": "Gemlik, Bursa",
+      "start": "2026-07",
+      "end": "2026-08"
+    }
+  ],
+  "education": [
+    {
+      "school": {
+        "tr": "Recep Tayyip Erdoğan Üniversitesi",
+        "en": "Recep Tayyip Erdoğan University"
+      },
+      "program": { "tr": "Bilgisayar Mühendisliği", "en": "Computer Engineering" },
+      "detail": { "tr": "3. sınıf", "en": "3rd year" }
+    }
+  ],
+  "issuers": [
+    {
+      "id": "btk",
+      "name": { "tr": "Bilgi ve Teknoloji Kurumu", "en": "Bilgi ve Teknoloji Kurumu" }
+    },
+    {
+      "id": "siber-vatan",
+      "name": {
+        "tr": "Türkiye Siber Vatan Programı, Sanayi ve Teknoloji Bakanlığı",
+        "en": "Türkiye Siber Vatan Programme, Ministry of Industry and Technology"
+      }
+    },
+    {
+      "id": "bilisim-academy",
+      "name": { "tr": "Bilişim Academy", "en": "Bilişim Academy" }
+    }
+  ],
+  "certificates": [
+    {
+      "title": { "tr": "CSS Temelleri", "en": "CSS Fundamentals" },
+      "issuerId": "btk",
+      "date": "2026-10-28"
+    },
+    {
+      "title": { "tr": "HTML5 ile Web Geliştirme", "en": "Web Development with HTML5" },
+      "issuerId": "btk",
+      "date": "2026-10-25"
+    },
+    {
+      "title": { "tr": "Web Servislerine Giriş", "en": "Introduction to Web Services" },
+      "issuerId": "btk",
+      "date": "2026-10-20"
+    },
+    {
+      "title": {
+        "tr": "Siber Vatan Katılım Sertifikası",
+        "en": "Siber Vatan Certificate of Participation"
+      },
+      "issuerId": "siber-vatan",
+      "date": "2026"
+    },
+    {
+      "title": {
+        "tr": "Cyber Threat Intelligence Training (CTI Fundamentals)",
+        "en": "Cyber Threat Intelligence Training (CTI Fundamentals)"
+      },
+      "issuerId": "bilisim-academy",
+      "date": "2026-05-21"
+    },
+    {
+      "title": {
+        "tr": "Patent ve Faydalı Modellerin Korunması",
+        "en": "Protection of Patents and Utility Models"
+      },
+      "issuerId": "btk",
+      "date": "2024-10-06"
+    }
+  ]
+}
