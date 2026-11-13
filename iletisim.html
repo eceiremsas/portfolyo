@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="contact.title">İletişim — Ece İrem Şaş</title>
+  <meta name="description" data-i18n-content="contact.description" content="Ece İrem Şaş ile iletişime geçin.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label"><span class="brand-mark" aria-hidden="true">~/</span>eceiremsas</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="ozgecmis.html" data-i18n="nav.resume">Özgeçmiş</a></li>
+          <li><a class="nav-link" href="iletisim.html" aria-current="page" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> ping eceiremsas<span class="cursor"></span></p>
+        <h1 class="page-title" data-i18n="contact.heading">İletişim</h1>
+        <p class="page-intro" data-i18n="contact.intro">Bana aşağıdaki bağlantılardan ya da formdan ulaşabilirsin.</p>
+      </div>
+    </section>
+
+    <div class="container contact-grid">
+      <section class="contact-links" aria-labelledby="contact-links-title">
+        <h2 class="group-title" id="contact-links-title" data-i18n="contact.linksTitle">Bağlantılar</h2>
+        <ul class="link-rows">
+          <li>
+            <a class="link-row" href="mailto:eceiremsas1@gmail.com">
+              <span class="link-row-label" data-i18n="links.email">E-posta</span>
+              <span class="link-row-value">eceiremsas1@gmail.com</span>
+              <span class="link-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="link-row" href="https://www.linkedin.com/in/eceiremsas" target="_blank" rel="noopener noreferrer">
+              <span class="link-row-label">LinkedIn</span>
+              <span class="link-row-value">linkedin.com/in/eceiremsas</span>
+              <span class="link-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="link-row" href="https://github.com/eceiremsas" target="_blank" rel="noopener noreferrer">
+              <span class="link-row-label">GitHub</span>
+              <span class="link-row-value">github.com/eceiremsas</span>
+              <span class="link-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contact-form-section" aria-labelledby="contact-form-title">
+        <h2 class="group-title" id="contact-form-title" data-i18n="contact.formTitle">Mesaj yaz</h2>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-field">
+            <label class="field-label" for="contact-name" data-i18n="form.name">Ad Soyad</label>
+            <input class="input" id="contact-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="contact-name-error">
+            <p class="field-error" id="contact-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="contact-email" data-i18n="form.email">E-posta</label>
+            <input class="input" id="contact-email" name="email" type="email" required maxlength="120" autocomplete="email" aria-describedby="contact-email-error">
+            <p class="field-error" id="contact-email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <label class="field-label" for="contact-message" data-i18n="form.message">Mesaj</label>
+              <span class="char-counter" id="contact-message-counter">0 / 1000</span>
+            </div>
+            <textarea class="input textarea" id="contact-message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="contact-message-error"></textarea>
+            <p class="field-error" id="contact-message-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" data-i18n="form.submit">Gönder</button>
+            <p class="form-note" data-i18n="form.draftNote">Yazdıkların taslak olarak bu tarayıcıda saklanır.</p>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+          <p class="form-success-title" id="form-success-title"></p>
+          <p class="form-success-body" id="form-success-body"></p>
+          <a class="button" id="form-success-link" href="mailto:eceiremsas1@gmail.com"></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ece İrem Şaş</p>
+      <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

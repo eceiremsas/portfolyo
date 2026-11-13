@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="resume.title">Özgeçmiş — Ece İrem Şaş</title>
+  <meta name="description" data-i18n-content="resume.description" content="Ece İrem Şaş'ın deneyimi, eğitimi ve sertifikaları.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label"><span class="brand-mark" aria-hidden="true">~/</span>eceiremsas</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="ozgecmis.html" aria-current="page" data-i18n="nav.resume">Özgeçmiş</a></li>
+          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> cat ozgecmis.json<span class="cursor"></span></p>
+        <h1 class="page-title" data-i18n="resume.heading">Özgeçmiş</h1>
+        <p class="page-intro" data-i18n="resume.intro">Deneyim, eğitim ve sertifikalar.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="data-status" id="resume-status" role="status" aria-live="polite">
+        <span class="spinner" id="resume-spinner" aria-hidden="true"></span>
+        <p class="data-status-text" id="resume-status-text" data-i18n="resume.loading">Veriler yükleniyor…</p>
+        <button class="button" id="resume-retry" type="button" data-i18n="resume.retry" hidden>Tekrar dene</button>
+      </div>
+    </div>
+
+    <div id="resume-content" hidden>
+      <section class="section" aria-labelledby="experience-title">
+        <div class="container section-grid">
+          <header class="section-head">
+            <p class="section-index" aria-hidden="true">01</p>
+            <h2 class="section-title" id="experience-title" data-i18n="resume.experience">Deneyim</h2>
+          </header>
+          <div class="section-body entry-list" id="experience-list"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-title">
+        <div class="container section-grid">
+          <header class="section-head">
+            <p class="section-index" aria-hidden="true">02</p>
+            <h2 class="section-title" id="education-title" data-i18n="resume.education">Eğitim</h2>
+          </header>
+          <div class="section-body entry-list" id="education-list"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="certificates-title">
+        <div class="container section-grid">
+          <header class="section-head">
+            <p class="section-index" aria-hidden="true">03</p>
+            <h2 class="section-title" id="certificates-title" data-i18n="resume.certificates">Sertifikalar</h2>
+          </header>
+          <div class="section-body">
+            <div class="toolbar">
+              <div class="search-field">
+                <label class="field-label" for="certificate-search" data-i18n="resume.searchLabel">Sertifikalarda ara</label>
+                <input class="input" id="certificate-search" type="search" autocomplete="off" placeholder="ör. web, siber, 2026" data-i18n-placeholder="resume.searchPlaceholder">
+              </div>
+              <div class="filter-field">
+                <p class="field-label" id="filter-label" data-i18n="resume.filterLabel">Kuruma göre filtrele</p>
+                <div class="filter-list" id="certificate-filters" role="group" aria-labelledby="filter-label"></div>
+              </div>
+            </div>
+            <p class="result-count" id="certificate-count" aria-live="polite"></p>
+            <div class="card-grid" id="certificate-list"></div>
+            <p class="empty-state" id="certificate-empty" data-i18n="resume.empty" hidden>Aramanla eşleşen sertifika bulunamadı.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ece İrem Şaş</p>
+      <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

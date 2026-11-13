@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="home.title">Ece İrem Şaş — Portfolyo</title>
+  <meta name="description" data-i18n-content="home.description" content="Ece İrem Şaş — Recep Tayyip Erdoğan Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisinin kişisel portfolyo sitesi.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label"><span class="brand-mark" aria-hidden="true">~/</span>eceiremsas</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="ozgecmis.html" data-i18n="nav.resume">Özgeçmiş</a></li>
+          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> whoami<span class="cursor"></span></p>
+          <h1 class="hero-title" id="hero-title">Ece İrem Şaş</h1>
+          <p class="hero-role">
+            <span data-i18n="hero.role">Bilgisayar Mühendisliği 3. sınıf öğrencisi</span>
+            <span class="hero-school" data-i18n="hero.school">Recep Tayyip Erdoğan Üniversitesi</span>
+          </p>
+          <ul class="tag-list" aria-label="Çalışma alanları" data-i18n-aria-label="hero.tagsLabel">
+            <li class="tag" data-i18n="tag.signal">sinyal işleme</li>
+            <li class="tag" data-i18n="tag.ai">yapay zeka</li>
+            <li class="tag" data-i18n="tag.security">siber güvenlik</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button button-primary" href="ozgecmis.html" data-i18n="hero.ctaResume">Özgeçmişi gör</a>
+            <a class="button" href="iletisim.html" data-i18n="hero.ctaContact">İletişime geç</a>
+          </div>
+        </div>
+
+        <figure class="portrait" id="portrait">
+          <img class="portrait-image" id="portrait-image" src="img/profil.jpg" width="1200" height="1599" alt="Ece İrem Şaş'ın gülümseyen portre fotoğrafı" data-i18n-alt="hero.photoAlt">
+        </figure>
+      </div>
+
+      <div class="container">
+        <figure class="signal">
+          <img class="signal-image signal-dark" src="img/sinyal-koyu.svg" width="1200" height="220" alt="Frekansı zamanla sıklaşıp seyrekleşen, frekans modülasyonlu bir sinyalin dalga biçimi çizimi" data-i18n-alt="hero.figureAlt">
+          <img class="signal-image signal-light" src="img/sinyal-acik.svg" width="1200" height="220" alt="Frekansı zamanla sıklaşıp seyrekleşen, frekans modülasyonlu bir sinyalin dalga biçimi çizimi" data-i18n-alt="hero.figureAlt">
+          <figcaption class="signal-caption" data-i18n="hero.figureCaption">Şekil 01 — frekans modülasyonlu (FM) sinyal</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="container section-grid">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">01</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">Hakkımda</h2>
+        </header>
+        <article class="section-body">
+          <p class="lead" data-i18n="about.lead">Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. ASELSAN’ın düzenlediği TEKNOFEST Elektronik Harp yarışması kapsamında radyo ve sinyal işleme üzerine çalışıyor, sinyal modülasyonu sınıflandırması için yapay zeka modelleri eğitiyorum; ayrıca siber güvenlik alanında CTF yarışmaları ve sızma testi çalışmalarıyla pratik deneyim kazanıyorum.</p>
+          <p class="body-text" data-i18n="about.body">Analitik düşünme ve ekip çalışması becerilerimle akademik ve profesyonel projelerde değer üretmeyi amaçlıyorum.</p>
+          <dl class="fact-list">
+            <div class="fact">
+              <dt data-i18n="facts.university">Üniversite</dt>
+              <dd data-i18n="facts.universityValue">Recep Tayyip Erdoğan Üniversitesi</dd>
+            </div>
+            <div class="fact">
+              <dt data-i18n="facts.department">Bölüm</dt>
+              <dd data-i18n="facts.departmentValue">Bilgisayar Mühendisliği</dd>
+            </div>
+            <div class="fact">
+              <dt data-i18n="facts.year">Sınıf</dt>
+              <dd data-i18n="facts.yearValue">3. sınıf</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills-title">
+      <div class="container section-grid">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">02</p>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title">Yetenekler</h2>
+        </header>
+        <div class="section-body">
+          <h3 class="group-title" data-i18n="skills.languages">Programlama Dilleri</h3>
+          <ul class="skill-grid">
+            <li class="skill">C</li>
+            <li class="skill">C++</li>
+            <li class="skill">Python</li>
+            <li class="skill">Java</li>
+            <li class="skill">SQL</li>
+            <li class="skill">R</li>
+            <li class="skill">MATLAB</li>
+          </ul>
+
+          <h3 class="group-title" data-i18n="skills.tools">Araçlar ve Teknolojiler</h3>
+          <ul class="skill-grid skill-grid-wide">
+            <li class="skill">Git &amp; GitHub</li>
+            <li class="skill" data-i18n="skills.sap">SAP (temel düzey)</li>
+            <li class="skill">Oracle APEX</li>
+            <li class="skill">Power BI (DAX, Power Query)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="links-title">
+      <div class="container section-grid">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">03</p>
+          <h2 class="section-title" id="links-title" data-i18n="links.title">Bağlantılar</h2>
+        </header>
+        <div class="section-body">
+          <ul class="link-rows">
+            <li>
+              <a class="link-row" href="https://github.com/eceiremsas" target="_blank" rel="noopener noreferrer">
+                <span class="link-row-label">GitHub</span>
+                <span class="link-row-value">github.com/eceiremsas</span>
+                <span class="link-row-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="https://www.linkedin.com/in/eceiremsas" target="_blank" rel="noopener noreferrer">
+                <span class="link-row-label">LinkedIn</span>
+                <span class="link-row-value">linkedin.com/in/eceiremsas</span>
+                <span class="link-row-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="mailto:eceiremsas1@gmail.com">
+                <span class="link-row-label" data-i18n="links.email">E-posta</span>
+                <span class="link-row-value">eceiremsas1@gmail.com</span>
+                <span class="link-row-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Ece İrem Şaş</p>
+      <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
