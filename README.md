@@ -7,7 +7,7 @@ CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve ya da k
 
 ## Sitenin amacı
 
-Kendimi, çalışma alanlarımı, yeteneklerimi, deneyimimi ve sertifikalarımı tanıtan; Türkçe ve İngilizce okunabilen, koyu ve açık temalı kişisel portfolyo sitesi.
+Kendimi, çalışma alanlarımı, yeteneklerimi, projelerimi, deneyimimi ve sertifikalarımı tanıtan; Türkçe ve İngilizce okunabilen, koyu ve açık temalı kişisel portfolyo sitesi.
 
 ## Sayfalar
 
