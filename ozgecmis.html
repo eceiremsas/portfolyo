@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261201b">
-  <script src="js/prefs.js?v=20261201b"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261202">
+  <script src="js/prefs.js?v=20261202"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -45,7 +45,7 @@
   <main id="main">
     <section class="page-head">
       <div class="container">
-        <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> cat ozgecmis.json<span class="cursor"></span></p>
+        <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> cat data/data.json<span class="cursor"></span></p>
         <h1 class="page-title" data-i18n="resume.heading">Özgeçmiş</h1>
         <p class="page-intro" data-i18n="resume.intro">Deneyim, eğitim ve sertifikalar.</p>
       </div>
@@ -88,11 +88,11 @@
           </header>
           <div class="section-body">
             <div class="toolbar">
-              <div class="search-field">
+              <div>
                 <label class="field-label" for="certificate-search" data-i18n="resume.searchLabel">Sertifikalarda ara</label>
                 <input class="input" id="certificate-search" type="search" autocomplete="off" placeholder="ör. web, siber, 2026" data-i18n-placeholder="resume.searchPlaceholder">
               </div>
-              <div class="filter-field">
+              <div>
                 <p class="field-label" id="filter-label" data-i18n="resume.filterLabel">Kuruma göre filtrele</p>
                 <div class="filter-list" id="certificate-filters" role="group" aria-labelledby="filter-label"></div>
               </div>
@@ -113,7 +113,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=20261201b"></script>
-  <script src="js/main.js?v=20261201b"></script>
+  <script src="js/i18n.js?v=20261202"></script>
+  <script src="js/main.js?v=20261202"></script>
 </body>
 </html>

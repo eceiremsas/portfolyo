@@ -15,13 +15,13 @@
         "en": "Recep Tayyip Erdoğan University"
       },
       "program": { "tr": "Bilgisayar Mühendisliği", "en": "Computer Engineering" },
-      "detail": { "tr": "3. sınıf", "en": "3rd year" }
+      "detail": { "tr": "3. sınıf", "en": "Third year" }
     }
   ],
   "issuers": [
     {
       "id": "btk",
-      "name": { "tr": "Bilgi ve Teknoloji Kurumu", "en": "Bilgi ve Teknoloji Kurumu" }
+      "name": { "tr": "Bilgi Teknolojileri ve İletişim Kurumu (BTK Akademi)", "en": "Information and Communication Technologies Authority (BTK Academy)" }
     },
     {
       "id": "siber-vatan",
