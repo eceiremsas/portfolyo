@@ -13,7 +13,7 @@ Kendimi, çalışma alanlarımı, yeteneklerimi, deneyimimi ve sertifikalarımı
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana Sayfa | `index.html` | Tanıtım, fotoğraf, imlece tepki veren sinyal çizimi, hakkımda, yetenekler, bağlantılar |
+| Ana Sayfa | `index.html` | Tanıtım, fotoğraf, imlece tepki veren sinyal çizimi, hakkımda, yetenekler, projeler (NASA Space Apps Challenge 2026 — Nominal; PharmaMind AI — DELTA BİGG; Kids Activity Planner — Java; Recipe and Nutrition Tracker — C/C++), bağlantılar |
 | Özgeçmiş | `ozgecmis.html` | Deneyim, eğitim ve sertifikalar. Veriler `data/data.json` dosyasından çekilir; sertifikalar aranabilir ve kuruma göre filtrelenebilir |
 | İletişim | `iletisim.html` | Bağlantılar ve JavaScript ile doğrulanan iletişim formu |
 
@@ -47,7 +47,7 @@ Satır numaraları teslim edilen sürüme göredir.
 |---|---|
 | En az 3 ayrı sayfa | `index.html`, `ozgecmis.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada 27–33. satırlar (`<nav>`) |
-| Anlamsal etiketler | `header`: her sayfada 18. satır · `nav`: 27. satır · `main`: 45. satır · `section`: `index.html` 46, 80, 107, 136 · `article`: `index.html` 86; `js/main.js` 426, 440, 494 (dinamik oluşturulan kartlar) · `footer`: `index.html` 171, `ozgecmis.html` 109, `iletisim.html` 122 |
+| Anlamsal etiketler | `header`: her sayfada 18. satır · `nav`: 27. satır · `main`: 45. satır · `section`: `index.html` 46, 80, 107, 136, 210 · `article`: `index.html` 86, 145, 161, 174, 190; `js/main.js` 426, 440, 494 (dinamik oluşturulan kartlar) · `footer`: `index.html` 245, `ozgecmis.html` 109, `iletisim.html` 122 |
 | Meta viewport | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `iletisim.html` 85–111. satırlar (`required`, `type="email"`, `minlength`, `maxlength`) |
 | Görsellerde anlamlı `alt` | `index.html` 67. satır (fotoğraf), 73–74. satırlar (sinyal çizimi) |
@@ -57,15 +57,15 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | `css/style.css` (HTML içinde `style` niteliği ya da `<style>` etiketi yok) |
-| CSS değişkenleri (`:root`) | 8 (koyu tema), 43 (açık tema değerleri) |
-| Flexbox | 179 (üst bilgi), 212 (menü), 503 (etiketler), 837 (filtreler) |
-| CSS Grid | 411 (bölüm düzeni), 468 (giriş alanı), 634 (yetenekler), 875 (sertifika kartları), 929 (iletişim düzeni) |
-| En az iki kırılma noktası | 1035 (`min-width: 640px`, tablet), 1120 (`min-width: 1024px`, masaüstü) |
-| Mobilde açılıp kapanan menü | 328–347 |
-| Geçiş (transition) | 80, 258, 339, 551, 889 |
-| Animasyon | 1011 (`rise`), 1022 (`blink`), 1028 (`spin`) |
-| `:hover` durumları | 195, 262, 389, 653, 675, 856, 893 |
-| `:focus` durumları | 134–138 (`:focus-visible`), 164, 821 |
+| CSS değişkenleri (`:root`) | 10 (koyu tema), 48 (açık tema değerleri) |
+| Flexbox | 199 (üst bilgi), 233 (menü), 597 (etiketler), 895 (proje etiketleri), 1074 (filtreler) |
+| CSS Grid | 453 (bölüm düzeni), 536 (giriş alanı), 752 (yetenekler), 856 (projeler), 1115 (sertifika kartları), 1174 (iletişim düzeni) |
+| En az iki kırılma noktası | 1287 (`min-width: 640px`, tablet), 1391 (`min-width: 1024px`, masaüstü) |
+| Mobilde açılıp kapanan menü | 354–373 |
+| Geçiş (transition) | 88, 283, 365, 654, 1131 |
+| Animasyon | 1263 (`rise`), 1274 (`blink`), 1280 (`spin`) |
+| `:hover` durumları | 216, 287, 429, 771, 794, 926, 1094, 1135 |
+| `:focus` durumları | 153–157 (`:focus-visible`), 184, 1058 |
 
 ### JavaScript: DOM ve olaylar (`js/main.js`)
 
@@ -103,7 +103,8 @@ Satır numaraları teslim edilen sürüme göredir.
 ## Kullanılan API ve dış kaynaklar
 
 - **Veri:** Harici bir API kullanılmaz. Özgeçmiş verisi projedeki `data/data.json` dosyasından `fetch` ile okunur.
-- **Yazı tipleri:** Google Fonts üzerinden Space Grotesk ve JetBrains Mono.
+- **Yazı tipleri:** Google Fonts üzerinden Instrument Serif (başlıklar), Newsreader (metin) ve JetBrains Mono (küçük etiketler).
+- **Tasarım rehberi:** Görsel stil, açık kaynaklı [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT lisanslı) stil kataloğundaki "Editorial Grid / Magazine" stilinden esinlenilerek seçilmiştir. Siteye bu projeden kod, kütüphane ya da dosya eklenmemiştir; yalnızca stil önerileri (yazı tipi eşleşmesi, renk ve düzen ilkeleri) rehber olarak kullanılmıştır.
 - **Görseller:** Sinyal çizimleri ve site simgesi bu proje için üretilmiş SVG dosyalarıdır; fotoğraf bana aittir.
 
 İletişim formu bir sunucuya veri göndermez. Doğrulama başarılı olduğunda mesaj, ziyaretçinin e-posta uygulamasında açılacak bir bağlantıya dönüştürülür.
@@ -139,5 +140,7 @@ Bu projede yapay zekâ aracı olarak Claude (Anthropic, Claude Code) kullanılm�
 - **Nerede:** HTML, CSS ve JavaScript dosyalarının yazımı, görsel tasarım, sinyal çizimlerinin üretimi, tarayıcı testleri, ekran görüntüleri ve bu README'nin taslağının oluşturulması.
 - **Nasıl:** Ödev belgesindeki gereksinimleri ve kendi bilgilerimi vererek siteyi adım adım, her aşamayı kendim kontrol ederek oluşturttum. Tasarım ve içerik kararlarını (tema, dil seçeneği, fotoğraf, imlece tepki veren sinyal) ben yönlendirdim; commit'leri tek tek inceleyip onaylayarak attım.
 - **Bana ait olanlar:** Sitedeki tüm kişisel bilgiler, hakkımda metni, yetenekler, deneyim ve sertifika bilgileri, fotoğraf ve bu beyanın son hâli.
+
+- **Tasarım yenilemesi:** Arayüz, Claude Code ile UI UX Pro Max adlı açık kaynaklı tasarım rehberinin stil kataloğu taranarak "Editorial Grid / Magazine" (dergi/akademik yayın) stiline göre yeniden tasarlanmıştır. Stil seçimini ve son görünümü ben onayladım.
 
 Hazır şablon ya da başka bir projeden kopyalanmış kod kullanılmamıştır.
