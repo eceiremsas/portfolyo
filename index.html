@@ -8,16 +8,16 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/prefs.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261201b">
+  <script src="js/prefs.js?v=20261201b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label"><span class="brand-mark" aria-hidden="true">~/</span>eceiremsas</a>
+      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label">Ece İrem Şaş<span class="brand-mark" aria-hidden="true">.</span></a>
 
       <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
         <span class="menu-bar" aria-hidden="true"></span>
@@ -47,7 +47,7 @@
       <div class="container hero-grid">
         <div class="hero-text">
           <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> whoami<span class="cursor"></span></p>
-          <h1 class="hero-title" id="hero-title">Ece İrem Şaş</h1>
+          <h1 class="hero-title" id="hero-title">Ece İrem <em>Şaş</em></h1>
           <p class="hero-role">
             <span data-i18n="hero.role">Bilgisayar Mühendisliği 3. sınıf öğrencisi</span>
             <span class="hero-school" data-i18n="hero.school">Recep Tayyip Erdoğan Üniversitesi</span>
@@ -133,24 +133,98 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="links-title">
+    <section class="section" aria-labelledby="projects-title">
       <div class="container section-grid">
         <header class="section-head">
           <p class="section-index" aria-hidden="true">03</p>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projeler</h2>
+        </header>
+        <div class="section-body">
+          <p class="project-intro" data-i18n="projects.intro">Yarışmalarda, derslerde ve kendi merakımla geliştirdiğim projelerden bazıları.</p>
+          <div class="project-list">
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.nominal.meta">NASA Space Apps Challenge 2026 · Takım SPARK HUB</p>
+            <h3 class="project-title">Nominal</h3>
+            <p class="project-award" data-i18n="projects.nominal.award">Ankara yerel etkinliğinde 8.</p>
+            <p class="project-desc" data-i18n="projects.nominal.desc">Nominal, uzun süreli uzay görevlerinde astronotların sağlığını takip eden bir sistem. Adını, uzay uçuşlarında “her şey yolunda” anlamında kullanılan “nominal” sözcüğünden alıyor. Amaç, bir sağlık sorununu büyümeden fark etmek ve doğru kişiye doğru anda haber vermek. Projeyi, 2026’da dünyadaki yerel etkinlikler arasında en çok takımın yarıştığı ikinci etkinlik olan NASA Space Apps Ankara’da sunduk ve 8. olduk.</p>
+            <p class="project-desc" data-i18n="projects.nominal.more">Her astronot önce kendi değerlerini kendi ekranında görür. Bir değer kötüleşirse uyarı adım adım büyür: önce astronota, sonra ekibin sağlık sorumlusuna, gerçekten kritikse Dünya’daki uçuş hekimlerine ulaşır. Komutan kişisel sağlık verilerini değil, yalnızca kimin göreve hazır olduğunu görür. Güneş patlaması gibi uzay havası olayları NASA’nın açık verilerinden izlenir ve radyasyon riski olduğunda ekip uyarılır.</p>
+            <ul class="project-tags" aria-label="Konular" data-i18n-aria-label="projects.tagsLabel">
+              <li data-i18n="projects.nominal.tag1">sağlık izleme</li>
+              <li data-i18n="projects.nominal.tag2">NASA açık verisi</li>
+              <li>hackathon</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://nominal.rteuceng.com" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.demo">Canlı demo</span> <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://github.com/muratcanaykan/nominal" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.pharmacy.meta">DELTA BİGG projesi kapsamında · 2026 · Masaüstü uygulaması</p>
+            <h3 class="project-title" data-i18n="projects.pharmacy.title">PharmaMind AI</h3>
+            <p class="project-desc" data-i18n="projects.pharmacy.desc">PharmaMind AI, eczanelerin en sık yaşadığı iki sorunu çözmeye çalışan yapay zekâ destekli bir stok yönetimi uygulaması: bazı ilaçların stokta bitmesi, bazılarının ise gereğinden fazla birikmesi. Sistem, geçmiş satışlara bakarak hangi üründen ne kadar satılacağını tahmin eder ve eczacıya ne zaman, ne kadar sipariş vermesi gerektiğini önerir.</p>
+            <p class="project-desc" data-i18n="projects.pharmacy.more">Ana ekranda toplam ürün ve stok sayısı ile kritik seviyeye düşen ürünler özet kartlar hâlinde görünür. Bir ilaç arandığında, onu stokta bulunduran eczaneler en uygun fiyattan başlayarak listelenir. Tahminleri, fiyat, mevcut stok, haftanın günü ve ürün kategorisi gibi bilgilerden öğrenen bir yapay zekâ modeli (Random Forest) yapar; uygulama bir ürün için günlük ve 7 günlük talep tahmini verebilir.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>Python</li>
+              <li>scikit-learn</li>
+              <li>pandas</li>
+              <li>SQLite</li>
+              <li>Tkinter</li>
+            </ul>
+          </article>
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.kids.meta">CEN206 · Mart 2026 · Ekip projesi</p>
+            <h3 class="project-title">Kids Activity Planner</h3>
+            <p class="project-desc" data-i18n="projects.kids.desc">Kids Activity Planner, ebeveynlerin çocuklarının okul dışı etkinliklerini tek yerden planlaması için geliştirdiğimiz bir konsol uygulaması. Kurs, spor, ödev ya da oyun saati gibi etkinlikleri her çocuk için ayrı ayrı takip etmeyi kolaylaştırıyor.</p>
+            <p class="project-desc" data-i18n="projects.kids.more">Ebeveyn önce çocuklarını ekler, sonra her biri için etkinlikleri tarih ve saatiyle girer, gerektiğinde günceller ya da siler. Aynı çocuğa aynı saatte iki etkinlik yazılırsa uygulama bunu fark edip uyarır; “bugünün planı” ekranı günün programını tek bakışta gösterir. Uygulama ilk açılışta kişisel veriler için izin ister. Veriler ister basit bir dosyada, ister SQLite ya da MySQL veritabanında saklanabilir ve bu seçim program içinden değiştirilebilir.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>Java</li>
+              <li>Maven</li>
+              <li>JUnit 5</li>
+              <li>SQLite</li>
+              <li>MySQL</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/eceiremsas/cen206-2025-2026-16-eceirem-sas-java" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.recipe.meta">CEN207 Veri Yapıları · Ocak 2026 · Ekip projesi</p>
+            <h3 class="project-title">Recipe and Nutrition Tracker</h3>
+            <p class="project-desc" data-i18n="projects.recipe.desc">Recipe and Nutrition Tracker, tariflerini saklamak, kalorilerini takip etmek ve haftalık yemek planı hazırlamak isteyenler için bir konsol uygulaması. Veri Yapıları dersi için geliştirdiğimiz bu projede amaç, derste öğrendiğimiz yapıları gerçek bir senaryoda kullanmaktı.</p>
+            <p class="project-desc" data-i18n="projects.recipe.more">Kullanıcı tarif ekler; her tarifin kalorisi, hazırlanma süresi ve malzemeleri tutulur. Tarifler adıyla ya da kategorisiyle hızlıca bulunur, kaloriye veya süreye göre sıralanır ve benzer tarifler birbirine bağlanarak öneri yapılabilir. Haftalık yemek planı sırayla oluşturulur ve yapılan son işlemler geri alınabilir. Bu işlevlerin her biri, ilgili veri yapısıyla (hash tablosu, heap, graf, kuyruk, yığın gibi) gerçekleştirildi.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>C</li>
+              <li>C++</li>
+              <li>CMake</li>
+              <li>GoogleTest</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/eceiremsas/cen207-2025-2026-71-eceirem-sas-cpp" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="links-title">
+      <div class="container section-grid">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">04</p>
           <h2 class="section-title" id="links-title" data-i18n="links.title">Bağlantılar</h2>
         </header>
         <div class="section-body">
           <ul class="link-rows">
             <li>
               <a class="link-row" href="https://github.com/eceiremsas" target="_blank" rel="noopener noreferrer">
-                <span class="link-row-label">GitHub</span>
+                <span class="link-row-label" lang="en">GitHub</span>
                 <span class="link-row-value">github.com/eceiremsas</span>
                 <span class="link-row-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a class="link-row" href="https://www.linkedin.com/in/eceiremsas" target="_blank" rel="noopener noreferrer">
-                <span class="link-row-label">LinkedIn</span>
+                <span class="link-row-label" lang="en">LinkedIn</span>
                 <span class="link-row-value">linkedin.com/in/eceiremsas</span>
                 <span class="link-row-arrow" aria-hidden="true">↗</span>
               </a>
@@ -175,7 +249,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js?v=20261201b"></script>
+  <script src="js/main.js?v=20261201b"></script>
 </body>
 </html>
