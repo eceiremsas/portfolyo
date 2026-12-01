@@ -57,7 +57,7 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | `css/style.css` (HTML içinde `style` niteliği ya da `<style>` etiketi yok) |
-| CSS değişkenleri (`:root`) | 10 (koyu tema), 48 (açık tema değerleri) |
+| CSS değişkenleri (`:root`) | 10 (`:root`, koyu tema), 48 (`.theme-light`, açık temada aynı değişkenlerin yeni değerleri) |
 | Flexbox | 199 (üst bilgi), 233 (menü), 597 (etiketler), 895 (proje etiketleri), 1074 (filtreler) |
 | CSS Grid | 453 (bölüm düzeni), 536 (giriş alanı), 752 (yetenekler), 856 (projeler), 1115 (sertifika kartları), 1174 (iletişim düzeni) |
 | En az iki kırılma noktası | 1287 (`min-width: 640px`, tablet), 1391 (`min-width: 1024px`, masaüstü) |
@@ -72,7 +72,7 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Harici `.js` dosyası, satır içi olay yok | `js/prefs.js`, `js/i18n.js`, `js/main.js` |
-| `addEventListener` ile en az 3 farklı olay | `click`: 123, 144, 174, 557 · `keydown`: 178 · `input`: 552, 734 · `submit`: 707 · `error`: 211 · `pointerenter` / `pointermove` / `pointerleave`: 325, 336, 347 |
+| `addEventListener` ile en az 3 farklı olay | `click`: 123, 144, 174, 185, 557, 571 · `keydown`: 178 · `input`: 552, 734 · `submit`: 707 · `error`: 211 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 325, 336, 347, 348 |
 | Veriden `createElement` ile dinamik öğe oluşturma | 73–80 (yardımcı fonksiyon), 426 ve 440 (deneyim ve eğitim), 493–506 (sertifika kartı) |
 | Arama | 468–482 (`matchesSearch`), 552 (arama kutusu) |
 | Filtreleme | 484–491 (`getVisibleCertificates`), 557 (filtre düğmeleri) |
@@ -91,7 +91,7 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Gönderimde doğrulama (`preventDefault`) | 707–732 |
-| Hata mesajının ilgili alanın yanında gösterilmesi | 631–646; `iletisim.html` 89, 95 ve 104. satırlardaki hata alanları |
+| Hata mesajının ilgili alanın yanında gösterilmesi | 631–639 (`showFieldError`), 641–645 (`validateField`); `iletisim.html` 89, 95 ve 104. satırlardaki hata alanları |
 | Başarılı gönderimde geri bildirim | 683–702 (`renderSuccess`) |
 
 ### Güvenli kodlama
@@ -119,6 +119,14 @@ python -m http.server 8000
 
 Ardından tarayıcıda `http://localhost:8000` adresine gidin.
 
+### Önbellek sürüm etiketi
+
+Sayfalar CSS ve JS dosyalarını `?v=…` sürüm etiketiyle çağırır; böylece dosyalar değiştiğinde tarayıcı eski kopyayı önbellekten okumaz. CSS ya da JS değiştiğinde üç sayfadaki 12 etiketin hepsi tek komutla (Git Bash) güncellenir:
+
+```bash
+sed -i -E "s/\?v=[0-9a-z]+/?v=$(date +%Y%m%d)/g" *.html
+```
+
 ## Ekran görüntüleri
 
 ### Masaüstü
@@ -139,7 +147,7 @@ Bu projede yapay zekâ aracı olarak Claude (Anthropic, Claude Code) kullanılm�
 
 - **Nerede:** HTML, CSS ve JavaScript dosyalarının yazımı, görsel tasarım, sinyal çizimlerinin üretimi, tarayıcı testleri, ekran görüntüleri ve bu README'nin taslağının oluşturulması.
 - **Nasıl:** Ödev belgesindeki gereksinimleri ve kendi bilgilerimi vererek siteyi adım adım, her aşamayı kendim kontrol ederek oluşturttum. Tasarım ve içerik kararlarını (tema, dil seçeneği, fotoğraf, imlece tepki veren sinyal) ben yönlendirdim; commit'leri tek tek inceleyip onaylayarak attım.
-- **Bana ait olanlar:** Sitedeki tüm kişisel bilgiler, hakkımda metni, yetenekler, deneyim ve sertifika bilgileri, fotoğraf ve bu beyanın son hâli.
+- **Bana ait olanlar:** Sitedeki tüm kişisel bilgiler, hakkımda metni, yetenekler, deneyim ve sertifika bilgileri, projeler bölümündeki projelerin kendisi ve bilgileri (proje adları, dereceler, kapsamları ve içerikleri), fotoğraf ve bu beyanın son hâli. Proje tanıtım metinleri, verdiğim bilgiler ve projelerimin kendi dosyaları temel alınarak yapay zekâ ile yazıldı; her birini kontrol edip onayladım.
 
 - **Tasarım yenilemesi:** Arayüz, Claude Code ile UI UX Pro Max adlı açık kaynaklı tasarım rehberinin stil kataloğu taranarak "Editorial Grid / Magazine" (dergi/akademik yayın) stiline göre yeniden tasarlanmıştır. Stil seçimini ve son görünümü ben onayladım.
 
