@@ -27,8 +27,14 @@
   const remoteDocuments = new Map();
   // Yüklemesi süren pencereler: Map<id, Promise<void>>
   const pendingLoads = new Map();
+  // Açılış animasyonu yedek zamanlayıcıları: Map<element, { timer, finish }>
+  const openingAnimations = new Map();
+  const RESIZE_DELAY_MS = 150;
   let zIndexCounter = 0;
   let started = false;
+  let currentMode = "desktop";
+  // Açılışta telefonda geri yüklenen pencereler masaüstü kaydının üzerine yazmasın.
+  let suppressSave = false;
 
   /* ---------- Yardımcılar ---------- */
 
@@ -121,6 +127,9 @@
   /* ---------- Kayıt ve adres ---------- */
 
   function saveState() {
+    if (suppressSave) {
+      return;
+    }
     const windows = openWindows.map(function (entry) {
       return {
         id: entry.id,
@@ -190,22 +199,36 @@
     });
   }
 
+  /** Süren açılış animasyonunu, dinleyicisini ve yedek zamanlayıcısını temizler. */
+  function cancelOpeningAnimation(element) {
+    const animation = openingAnimations.get(element);
+    if (animation) {
+      element.removeEventListener("animationend", animation.finish);
+      window.clearTimeout(animation.timer);
+      openingAnimations.delete(element);
+    }
+    element.classList.remove("is-opening");
+  }
+
   function playOpeningAnimation(element) {
+    // Hızlı kapat-aç: eski zamanlayıcı yeni animasyonu erken kesmesin.
+    cancelOpeningAnimation(element);
+    void element.offsetWidth; // animasyon yeniden başlasın
     element.classList.add("is-opening");
-    let fallbackTimer = 0;
 
     function finish(event) {
       if (event && (event.target !== element || event.animationName !== "window-open")) {
         return;
       }
-      element.classList.remove("is-opening");
-      element.removeEventListener("animationend", finish);
-      window.clearTimeout(fallbackTimer);
+      cancelOpeningAnimation(element);
     }
 
     element.addEventListener("animationend", finish);
     // animationend gelmezse (gizli pencere vb.) sınıf yine de kalkar.
-    fallbackTimer = window.setTimeout(finish, OPENING_FALLBACK_MS);
+    openingAnimations.set(element, {
+      finish: finish,
+      timer: window.setTimeout(finish, OPENING_FALLBACK_MS)
+    });
   }
 
   function addTaskbarButton(id) {
@@ -407,13 +430,19 @@
         const windowNode = document.importNode(sourceNode, true);
         const hadFocus = skeleton.contains(document.activeElement);
         const wasOpening = skeleton.classList.contains("is-opening");
+        cancelOpeningAnimation(skeleton);
         skeleton.replaceWith(windowNode);
         if (wasOpening) {
           playOpeningAnimation(windowNode);
         }
-        window.PortfolioApp.applyTranslations(windowNode);
-        window.PortfolioApp.initContent(windowNode);
+        // Önce çiz: içerik modülü hata verse de pencere açık görünür.
         render();
+        try {
+          window.PortfolioApp.applyTranslations(windowNode);
+          window.PortfolioApp.initContent(windowNode);
+        } catch (contentError) {
+          console.error("Pencere içeriği başlatılamadı: " + id, contentError);
+        }
         if (hadFocus) {
           focusWindowTitle(id);
         }
@@ -544,7 +573,8 @@
     const element = getWindowElement(id);
     if (element) {
       // Düğüm silinmez, yalnızca gizlenir; yeniden açılınca aynı düğüm kullanılır.
-      element.classList.remove("is-open", "is-active", "is-minimized", "is-maximized", "is-opening");
+      cancelOpeningAnimation(element);
+      element.classList.remove("is-open", "is-active", "is-minimized", "is-maximized");
       syncMaximizeButton(element, false);
     }
     removeTaskbarButton(id);
@@ -573,6 +603,194 @@
   function getEventWindowId(target) {
     const windowElement = target.closest && target.closest("section.window[data-window-id]");
     return windowElement ? windowElement.dataset.windowId : null;
+  }
+
+  /* ---------- Simgeler ve klasör öğeleri ---------- */
+
+  const ICON_SELECTOR = "a.desktop-icon[data-window-id], a.folder-item[data-window-id]";
+
+  function getEventIcon(target) {
+    return target.closest ? target.closest(ICON_SELECTOR) : null;
+  }
+
+  function selectIcon(icon) {
+    document.querySelectorAll(".desktop-icon.is-selected, .folder-item.is-selected").forEach(function (item) {
+      if (item !== icon) {
+        item.classList.remove("is-selected");
+      }
+    });
+    if (icon) {
+      icon.classList.add("is-selected");
+    }
+  }
+
+  function openIcon(icon) {
+    selectIcon(icon);
+    open(icon.dataset.windowId);
+  }
+
+  function bindIconEvents() {
+    document.addEventListener("click", function (event) {
+      const icon = getEventIcon(event.target);
+      if (!icon) {
+        // Boş alana tıklama seçimi kaldırır.
+        selectIcon(null);
+        return;
+      }
+      event.preventDefault();
+      // Dokunuş, klavye Enter'ı (detail 0) ve dokunmatik öncelikli düzenler tek tıkla açar.
+      const opensOnSingleClick =
+        event.pointerType === "touch" || event.detail === 0 || currentMode !== "desktop";
+      if (opensOnSingleClick) {
+        openIcon(icon);
+      } else {
+        selectIcon(icon);
+      }
+    });
+
+    document.addEventListener("dblclick", function (event) {
+      const icon = getEventIcon(event.target);
+      if (icon) {
+        event.preventDefault();
+        openIcon(icon);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      // Enter tarayıcının click'i (detail 0) ile gelir; boşluk tuşu da açar. Basılı tutma yok sayılır.
+      const icon = getEventIcon(event.target);
+      if (!icon) {
+        return;
+      }
+      if (event.repeat && (event.key === " " || event.key === "Enter")) {
+        event.preventDefault();
+        return;
+      }
+      if (event.key === " ") {
+        event.preventDefault();
+        openIcon(icon);
+      }
+    });
+  }
+
+  /* ---------- Sürükleme ---------- */
+
+  function bindDragEvents(layer) {
+    let drag = null;
+
+    layer.addEventListener("pointerdown", function (event) {
+      const titlebar = event.target.closest(".window-titlebar");
+      if (!titlebar || event.button !== 0 || event.target.closest(".window-button") || currentMode !== "desktop") {
+        return;
+      }
+      const id = getEventWindowId(titlebar);
+      const entry = id ? findEntry(id) : null;
+      const element = id ? getWindowElement(id) : null;
+      if (!entry || !element || entry.maximized) {
+        return;
+      }
+      // Metin seçimi başlamasın; click ve dblclick yine gelir.
+      event.preventDefault();
+      drag = {
+        entry: entry,
+        titlebar: titlebar,
+        pointerId: event.pointerId,
+        offsetX: event.clientX - entry.x,
+        offsetY: event.clientY - entry.y,
+        moved: false
+      };
+      titlebar.setPointerCapture(event.pointerId);
+    });
+
+    layer.addEventListener("pointermove", function (event) {
+      if (!drag || event.pointerId !== drag.pointerId) {
+        return;
+      }
+      // Öğe her harekette yeniden bulunur: iskelet sürükleme sırasında içerikle değişebilir.
+      const element = getWindowElement(drag.entry.id);
+      if (!element || openWindows.indexOf(drag.entry) === -1) {
+        endDrag(event);
+        return;
+      }
+      const position = logic.clampPosition(
+        { x: event.clientX - drag.offsetX, y: event.clientY - drag.offsetY },
+        { width: element.offsetWidth, height: element.offsetHeight },
+        { width: window.innerWidth, height: window.innerHeight },
+        getTaskbarHeight()
+      );
+      drag.entry.x = position.x;
+      drag.entry.y = position.y;
+      element.style.left = position.x + "px";
+      element.style.top = position.y + "px";
+      drag.moved = true;
+    });
+
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.pointerId) {
+        return;
+      }
+      if (drag.titlebar.isConnected && drag.titlebar.hasPointerCapture(event.pointerId)) {
+        drag.titlebar.releasePointerCapture(event.pointerId);
+      }
+      const moved = drag.moved;
+      drag = null;
+      if (moved) {
+        saveState();
+      }
+    }
+
+    // Bırakma pencere katmanı dışında da olabilir; yakalama kaybolursa (düğüm değişti) sürükleme biter.
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+    document.addEventListener("lostpointercapture", endDrag, true);
+  }
+
+  /* ---------- Ekran boyutu ---------- */
+
+  function setLayoutMode(mode) {
+    const root = document.documentElement;
+    root.classList.remove("layout-" + currentMode);
+    currentMode = mode;
+    root.classList.add("layout-" + mode);
+  }
+
+  function handleResize() {
+    const mode = logic.layoutMode(window.innerWidth);
+    if (mode !== currentMode) {
+      setLayoutMode(mode);
+    }
+    // Başlık çubuğu yeni görünür alanda kalsın.
+    let changed = false;
+    openWindows.forEach(function (entry) {
+      const position = clampToViewport({ x: entry.x, y: entry.y }, entry.id);
+      if (position.x !== entry.x || position.y !== entry.y) {
+        entry.x = position.x;
+        entry.y = position.y;
+        changed = true;
+      }
+    });
+    if (changed) {
+      render();
+      // Telefon/tablette sıkıştırılan konum masaüstü kaydının üzerine yazılmaz.
+      if (currentMode === "desktop") {
+        saveState();
+      }
+    }
+  }
+
+  function bindResizeEvents() {
+    let resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(handleResize, RESIZE_DELAY_MS);
+    });
+  }
+
+  function isEditableTarget(target) {
+    if (!target || target.nodeType !== 1) {
+      return false;
+    }
+    return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
   }
 
   function bindEvents() {
@@ -613,7 +831,12 @@
           focus(id);
         }
       });
+
+      bindDragEvents(layer);
     }
+
+    bindIconEvents();
+    bindResizeEvents();
 
     if (taskbarList) {
       taskbarList.addEventListener("click", function (event) {
@@ -633,6 +856,10 @@
     document.addEventListener("keydown", function (event) {
       // Başlat menüsü Escape'i kendisi kullandıysa olayı işaretler.
       if (event.key !== "Escape" || event.defaultPrevented) {
+        return;
+      }
+      // Form alanında Esc pencereyi kapatmaz.
+      if (isEditableTarget(event.target)) {
         return;
       }
       const activeEntry = getActiveEntry();
@@ -665,20 +892,27 @@
 
     const page = logic.pageFromPath(window.location.pathname);
     const mode = logic.layoutMode(window.innerWidth);
+    currentMode = mode;
     document.documentElement.classList.add("layout-" + mode);
 
     bindEvents();
 
     const saved = logic.parseSavedState(readStorage(STORAGE_KEY));
-    logic.resolveStartupWindows({ page: page, mode: mode, saved: saved }).forEach(function (item) {
-      openWindow(item.id, {
-        pushHistory: false,
-        focusTitle: false,
-        position: item.position,
-        minimized: item.minimized,
-        maximized: item.maximized
+    // Telefon kayıtlı pencereleri küçültülmüş açar; bu, masaüstü kaydının üzerine yazılmamalı.
+    suppressSave = mode === "phone";
+    try {
+      logic.resolveStartupWindows({ page: page, mode: mode, saved: saved }).forEach(function (item) {
+        openWindow(item.id, {
+          pushHistory: false,
+          focusTitle: false,
+          position: item.position,
+          minimized: item.minimized,
+          maximized: item.maximized
+        });
       });
-    });
+    } finally {
+      suppressSave = false;
+    }
     window.history.replaceState({ windowId: logic.PAGE_PRIMARY_WINDOW[page] }, "");
   }
 

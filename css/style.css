@@ -1021,6 +1021,12 @@ html:not(.js) .window-controls {
   border-color: var(--select-soft-line);
 }
 
+/* Seçili klasör öğesi: mavi zeminli beyaz etiket */
+.folder-item.is-selected span {
+  background-color: var(--select);
+  color: #ffffff;
+}
+
 .project {
   display: grid;
   gap: 8px;
