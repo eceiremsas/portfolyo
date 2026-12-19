@@ -142,6 +142,44 @@
     writeStorage(STORAGE_KEY, logic.serializeState(windows));
   }
 
+  /**
+   * file:// üzerinde başka sayfanın adresine geçilemez ve fetch çalışmaz;
+   * orada yalnızca bu sayfanın pencereleri yerinde açılır, diğerleri normal gezinmeyle açılır.
+   */
+  function canOpenInPlace(id, protocol) {
+    if (!isKnownWindow(id)) {
+      return false;
+    }
+    const currentProtocol = protocol || window.location.protocol;
+    return currentProtocol !== "file:" || definitions[id].page === currentAddressPage();
+  }
+
+  /** pushState/replaceState hatası (ör. file://) pencere açmayı durdurmasın; başarıyı döndürür. */
+  function writeHistory(method, state, url) {
+    try {
+      if (url === undefined) {
+        window.history[method](state, "");
+      } else {
+        window.history[method](state, "", url);
+      }
+      return true;
+    } catch (historyError) {
+      return false;
+    }
+  }
+
+  /** Başlat menüsünde adresteki sayfanın bağlantısını aria-current ile işaretler. */
+  function updateCurrentNavLink() {
+    const addressPage = currentAddressPage();
+    document.querySelectorAll("#start-menu a.nav-link[href]").forEach(function (link) {
+      if (logic.pageFromPath(link.getAttribute("href")) === addressPage) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
   /** Sekme başlığını adresteki sayfanın başlığına çevirir; dil değişince de korunur. */
   function updateDocumentTitle() {
     const titleKey = PAGE_TITLE_KEYS[currentAddressPage()];
@@ -150,6 +188,7 @@
       titleElement.setAttribute("data-i18n", titleKey);
     }
     document.title = translate(titleKey);
+    updateCurrentNavLink();
   }
 
   function pushWindowHistory(id) {
@@ -158,8 +197,7 @@
       return;
     }
     const page = definitions[id].page;
-    if (page !== currentAddressPage()) {
-      window.history.pushState({ windowId: id }, "", page);
+    if (page !== currentAddressPage() && writeHistory("pushState", { windowId: id }, page)) {
       updateDocumentTitle();
     }
   }
@@ -588,8 +626,9 @@
     });
     if (definitions[id].page === addressPage && !addressPageStillOpen && openWindows.length > 0) {
       const topEntry = getActiveEntry() || openWindows[openWindows.length - 1];
-      window.history.replaceState({ windowId: topEntry.id }, "", definitions[topEntry.id].page);
-      updateDocumentTitle();
+      if (writeHistory("replaceState", { windowId: topEntry.id }, definitions[topEntry.id].page)) {
+        updateDocumentTitle();
+      }
     }
     focusActiveWindow();
   }
@@ -626,7 +665,17 @@
 
   function openIcon(icon) {
     selectIcon(icon);
-    open(icon.dataset.windowId);
+    const id = icon.dataset.windowId;
+    if (!canOpenInPlace(id) && icon.href) {
+      // file:// üzerinde başka sayfanın penceresi: sayfaya gidilir.
+      window.location.assign(icon.href);
+      return;
+    }
+    open(id);
+  }
+
+  function hasModifierKey(event) {
+    return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
   }
 
   function bindIconEvents() {
@@ -635,6 +684,10 @@
       if (!icon) {
         // Boş alana tıklama seçimi kaldırır.
         selectIcon(null);
+        return;
+      }
+      // Ctrl/Shift tıklaması (yeni sekme vb.) ve file:// üzerinde başka sayfa: tarayıcı halleder.
+      if (hasModifierKey(event) || !canOpenInPlace(icon.dataset.windowId)) {
         return;
       }
       event.preventDefault();
@@ -650,7 +703,7 @@
 
     document.addEventListener("dblclick", function (event) {
       const icon = getEventIcon(event.target);
-      if (icon) {
+      if (icon && !hasModifierKey(event)) {
         event.preventDefault();
         openIcon(icon);
       }
@@ -900,8 +953,14 @@
     const saved = logic.parseSavedState(readStorage(STORAGE_KEY));
     // Telefon kayıtlı pencereleri küçültülmüş açar; bu, masaüstü kaydının üzerine yazılmamalı.
     suppressSave = mode === "phone";
+    // file:// üzerinde başka sayfaların kayıtlı pencereleri çekilemez; boş pencere yerine atlanır.
+    const startupWindows = logic
+      .resolveStartupWindows({ page: page, mode: mode, saved: saved })
+      .filter(function (item) {
+        return canOpenInPlace(item.id);
+      });
     try {
-      logic.resolveStartupWindows({ page: page, mode: mode, saved: saved }).forEach(function (item) {
+      startupWindows.forEach(function (item) {
         openWindow(item.id, {
           pushHistory: false,
           focusTitle: false,
@@ -913,7 +972,12 @@
     } finally {
       suppressSave = false;
     }
-    window.history.replaceState({ windowId: logic.PAGE_PRIMARY_WINDOW[page] }, "");
+    // Sayfanın penceresi açık değilse (telefonda index) Geri tuşu pencere açmasın.
+    const primaryId = logic.PAGE_PRIMARY_WINDOW[page];
+    const primaryOpen = startupWindows.some(function (item) {
+      return item.id === primaryId && !item.minimized;
+    });
+    writeHistory("replaceState", primaryOpen ? { windowId: primaryId } : null);
   }
 
   window.WindowManager = {
@@ -922,6 +986,7 @@
     close: close,
     minimize: minimize,
     toggleMaximize: toggleMaximize,
-    focus: focus
+    focus: focus,
+    canOpenInPlace: canOpenInPlace
   };
 })();
