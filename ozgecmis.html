@@ -6,43 +6,32 @@
   <title data-i18n="resume.title">Özgeçmiş — Ece İrem Şaş</title>
   <meta name="description" data-i18n-content="resume.description" content="Ece İrem Şaş'ın deneyimi, eğitimi ve sertifikaları.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261202">
   <script src="js/prefs.js?v=20261202"></script>
 </head>
-<body>
+<body data-page="ozgecmis.html">
   <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label">Ece İrem Şaş<span class="brand-mark" aria-hidden="true">.</span></a>
+  <div class="desktop" id="desktop">
+    <ul class="desktop-icons" id="desktop-icons" aria-label="Masaüstü simgeleri" data-i18n-aria-label="desktop.iconsLabel">
+      <li><a class="desktop-icon" href="index.html" data-window-id="about"><img src="img/simgeler/hakkimda.svg" alt="" width="48" height="48"><span data-i18n="icon.about">Hakkımda</span></a></li>
+      <li><a class="desktop-icon" href="index.html" data-window-id="projects"><img src="img/simgeler/projeler.svg" alt="" width="48" height="48"><span data-i18n="icon.projects">Projeler</span></a></li>
+      <li><a class="desktop-icon" href="ozgecmis.html" data-window-id="resume"><img src="img/simgeler/ozgecmis.svg" alt="" width="48" height="48"><span data-i18n="icon.resume">Özgeçmiş</span></a></li>
+      <li><a class="desktop-icon" href="iletisim.html" data-window-id="contact"><img src="img/simgeler/iletisim.svg" alt="" width="48" height="48"><span data-i18n="icon.contact">İletişim</span></a></li>
+    </ul>
 
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
-        <span class="menu-bar" aria-hidden="true"></span>
-        <span class="menu-bar" aria-hidden="true"></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
-          <li><a class="nav-link" href="ozgecmis.html" aria-current="page" data-i18n="nav.resume">Özgeçmiş</a></li>
-          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-controls">
-        <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
-        <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
+    <main id="main" class="window-layer">
+    <section class="window" data-window-id="resume" aria-labelledby="window-resume-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/ozgecmis.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-resume-title" data-i18n="window.resume">Özgeçmiş</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
     <section class="page-head">
       <div class="container">
         <p class="prompt" aria-hidden="true"><span class="prompt-sign">$</span> cat data/data.json<span class="cursor"></span></p>
@@ -104,16 +93,39 @@
         </div>
       </section>
     </div>
-  </main>
+      </div>
+    </section>
+    </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Ece İrem Şaş</p>
-      <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+  <header class="taskbar" id="taskbar" aria-label="Görev çubuğu" data-i18n-aria-label="taskbar.label">
+    <button class="start-button" id="start-button" type="button" aria-controls="start-menu" aria-expanded="false"><img src="img/simgeler/kullanici.svg" alt="" width="24" height="24"><span data-i18n="start.label">başlat</span></button>
+    <div class="start-menu" id="start-menu">
+      <nav aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="ozgecmis.html" aria-current="page" data-i18n="nav.resume">Özgeçmiş</a></li>
+          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+      <footer class="start-menu-footer">
+        <p>© 2026 Ece İrem Şaş</p>
+        <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+      </footer>
     </div>
-  </footer>
+    <ul class="taskbar-windows" id="taskbar-windows"></ul>
+    <div class="tray">
+      <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <time class="tray-clock" id="tray-clock"></time>
+    </div>
+  </header>
 
   <script src="js/i18n.js?v=20261202"></script>
+  <script src="js/window-logic.js?v=20261202"></script>
   <script src="js/main.js?v=20261202"></script>
 </body>
 </html>

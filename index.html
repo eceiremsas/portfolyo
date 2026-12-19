@@ -6,43 +6,32 @@
   <title data-i18n="home.title">Ece İrem Şaş — Portfolyo</title>
   <meta name="description" data-i18n-content="home.description" content="Ece İrem Şaş — Recep Tayyip Erdoğan Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisinin kişisel portfolyo sitesi.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261202">
   <script src="js/prefs.js?v=20261202"></script>
 </head>
-<body>
+<body data-page="index.html">
   <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ece İrem Şaş — ana sayfa" data-i18n-aria-label="brand.label">Ece İrem Şaş<span class="brand-mark" aria-hidden="true">.</span></a>
+  <div class="desktop" id="desktop">
+    <ul class="desktop-icons" id="desktop-icons" aria-label="Masaüstü simgeleri" data-i18n-aria-label="desktop.iconsLabel">
+      <li><a class="desktop-icon" href="index.html" data-window-id="about"><img src="img/simgeler/hakkimda.svg" alt="" width="48" height="48"><span data-i18n="icon.about">Hakkımda</span></a></li>
+      <li><a class="desktop-icon" href="index.html" data-window-id="projects"><img src="img/simgeler/projeler.svg" alt="" width="48" height="48"><span data-i18n="icon.projects">Projeler</span></a></li>
+      <li><a class="desktop-icon" href="ozgecmis.html" data-window-id="resume"><img src="img/simgeler/ozgecmis.svg" alt="" width="48" height="48"><span data-i18n="icon.resume">Özgeçmiş</span></a></li>
+      <li><a class="desktop-icon" href="iletisim.html" data-window-id="contact"><img src="img/simgeler/iletisim.svg" alt="" width="48" height="48"><span data-i18n="icon.contact">İletişim</span></a></li>
+    </ul>
 
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
-        <span class="menu-bar" aria-hidden="true"></span>
-        <span class="menu-bar" aria-hidden="true"></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Ana Sayfa</a></li>
-          <li><a class="nav-link" href="ozgecmis.html" data-i18n="nav.resume">Özgeçmiş</a></li>
-          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-controls">
-        <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
-        <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
+    <main id="main" class="window-layer">
+    <section class="window" data-window-id="about" aria-labelledby="window-about-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/hakkimda.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-about-title" data-i18n="window.about">Hakkımda</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-text">
@@ -133,80 +122,6 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="projects-title">
-      <div class="container section-grid">
-        <header class="section-head">
-          <p class="section-index" aria-hidden="true">03</p>
-          <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projeler</h2>
-        </header>
-        <div class="section-body">
-          <p class="project-intro" data-i18n="projects.intro">Yarışmalarda, derslerde ve kendi merakımla geliştirdiğim projelerden bazıları.</p>
-          <div class="project-list">
-          <article class="project">
-            <p class="project-meta" data-i18n="projects.nominal.meta">NASA Space Apps Challenge 2026 · Takım SPARK HUB</p>
-            <h3 class="project-title">Nominal</h3>
-            <p class="project-award" data-i18n="projects.nominal.award">Ankara yerel etkinliğinde 8.</p>
-            <p class="project-desc" data-i18n="projects.nominal.desc">Nominal, uzun süreli uzay görevlerinde astronotların sağlığını takip eden bir sistem. Adını, uzay uçuşlarında “her şey yolunda” anlamında kullanılan “nominal” sözcüğünden alıyor. Amaç, bir sağlık sorununu büyümeden fark etmek ve doğru kişiye doğru anda haber vermek. Projeyi, 2026’da dünyadaki yerel etkinlikler arasında en çok takımın yarıştığı ikinci etkinlik olan NASA Space Apps Ankara’da sunduk ve 8. olduk.</p>
-            <p class="project-desc" data-i18n="projects.nominal.more">Her astronot önce kendi değerlerini kendi ekranında görür. Bir değer kötüleşirse uyarı adım adım büyür: önce astronota, sonra ekibin sağlık sorumlusuna, gerçekten kritikse Dünya’daki uçuş hekimlerine ulaşır. Komutan kişisel sağlık verilerini değil, yalnızca kimin göreve hazır olduğunu görür. Güneş patlaması gibi uzay havası olayları NASA’nın açık verilerinden izlenir ve radyasyon riski olduğunda ekip uyarılır.</p>
-            <ul class="project-tags" aria-label="Konular" data-i18n-aria-label="projects.tagsLabel">
-              <li data-i18n="projects.nominal.tag1">sağlık izleme</li>
-              <li data-i18n="projects.nominal.tag2">NASA açık verisi</li>
-              <li>hackathon</li>
-            </ul>
-            <div class="project-links">
-              <a class="project-link" href="https://nominal.rteuceng.com" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.demo">Canlı demo</span> <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/muratcanaykan/nominal" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project">
-            <p class="project-meta" data-i18n="projects.pharmacy.meta">DELTA BİGG projesi kapsamında · 2026 · Masaüstü uygulaması</p>
-            <h3 class="project-title" data-i18n="projects.pharmacy.title">PharmaMind AI</h3>
-            <p class="project-desc" data-i18n="projects.pharmacy.desc">PharmaMind AI, eczanelerin en sık yaşadığı iki sorunu çözmeye çalışan yapay zekâ destekli bir stok yönetimi uygulaması: bazı ilaçların stokta bitmesi, bazılarının ise gereğinden fazla birikmesi. Sistem, geçmiş satışlara bakarak hangi üründen ne kadar satılacağını tahmin eder ve eczacıya ne zaman, ne kadar sipariş vermesi gerektiğini önerir.</p>
-            <p class="project-desc" data-i18n="projects.pharmacy.more">Ana ekranda toplam ürün ve stok sayısı ile kritik seviyeye düşen ürünler özet kartlar hâlinde görünür. Bir ilaç arandığında, onu stokta bulunduran eczaneler en uygun fiyattan başlayarak listelenir. Tahminleri, fiyat, mevcut stok, haftanın günü ve ürün kategorisi gibi bilgilerden öğrenen bir yapay zekâ modeli (Random Forest) yapar; uygulama bir ürün için günlük ve 7 günlük talep tahmini verebilir.</p>
-            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
-              <li>Python</li>
-              <li>scikit-learn</li>
-              <li>pandas</li>
-              <li>SQLite</li>
-              <li>Tkinter</li>
-            </ul>
-          </article>
-          <article class="project">
-            <p class="project-meta" data-i18n="projects.kids.meta">CEN206 · Mart 2026 · Takım projesi</p>
-            <h3 class="project-title">Kids Activity Planner</h3>
-            <p class="project-desc" data-i18n="projects.kids.desc">Kids Activity Planner, ebeveynlerin çocuklarının okul dışı etkinliklerini tek yerden planlaması için geliştirdiğimiz bir konsol uygulaması. Kurs, spor, ödev ya da oyun saati gibi etkinlikleri her çocuk için ayrı ayrı takip etmeyi kolaylaştırıyor.</p>
-            <p class="project-desc" data-i18n="projects.kids.more">Ebeveyn önce çocuklarını ekler, sonra her biri için etkinlikleri tarih ve saatiyle girer, gerektiğinde günceller ya da siler. Aynı çocuğa aynı saatte iki etkinlik yazılırsa uygulama bunu fark edip uyarır; “bugünün planı” ekranı günün programını tek bakışta gösterir. Uygulama ilk açılışta kişisel veriler için izin ister. Veriler ister basit bir dosyada, ister SQLite ya da MySQL veritabanında saklanabilir ve bu seçim program içinden değiştirilebilir.</p>
-            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
-              <li>Java</li>
-              <li>Maven</li>
-              <li>JUnit 5</li>
-              <li>SQLite</li>
-              <li>MySQL</li>
-            </ul>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/eceiremsas/cen206-2025-2026-16-eceirem-sas-java" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project">
-            <p class="project-meta" data-i18n="projects.recipe.meta">CEN207 · Ocak 2026 · Takım projesi</p>
-            <h3 class="project-title">Recipe and Nutrition Tracker</h3>
-            <p class="project-desc" data-i18n="projects.recipe.desc">Recipe and Nutrition Tracker, tariflerini saklamak, kalorilerini takip etmek ve haftalık yemek planı hazırlamak isteyenler için bir konsol uygulaması. Veri Yapıları dersi için geliştirdiğimiz bu projede amaç, derste öğrendiğimiz yapıları gerçek bir senaryoda kullanmaktı.</p>
-            <p class="project-desc" data-i18n="projects.recipe.more">Kullanıcı tarif ekler; her tarifin kalorisi, hazırlanma süresi ve malzemeleri tutulur. Tarifler adıyla ya da kategorisiyle hızlıca bulunur, kaloriye veya süreye göre sıralanır ve benzer tarifler birbirine bağlanarak öneri yapılabilir. Haftalık yemek planı sırayla oluşturulur ve yapılan son işlemler geri alınabilir. Bu işlevlerin her biri, ilgili veri yapısıyla (hash tablosu, heap, graf, kuyruk, yığın gibi) gerçekleştirildi.</p>
-            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
-              <li>C</li>
-              <li>C++</li>
-              <li>CMake</li>
-              <li>GoogleTest</li>
-            </ul>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/eceiremsas/cen207-2025-2026-71-eceirem-sas-cpp" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="links-title">
       <div class="container section-grid">
         <header class="section-head">
@@ -240,16 +155,182 @@
         </div>
       </div>
     </section>
-  </main>
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Ece İrem Şaş</p>
-      <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+    <section class="window" data-window-id="projects" aria-labelledby="window-projects-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/projeler.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-projects-title" data-i18n="window.projects">Projeler</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
+    <section class="section" aria-labelledby="window-projects-title">
+      <div class="container section-grid">
+        <div class="section-body">
+          <p class="project-intro" data-i18n="projects.intro">Yarışmalarda, derslerde ve kendi merakımla geliştirdiğim projelerden bazıları.</p>
+          <ul class="folder-list">
+            <li><a class="folder-item" href="index.html#project-nominal" data-window-id="project-nominal"><img src="img/simgeler/nominal.svg" alt="" width="48" height="48"><span data-i18n="window.project-nominal">Nominal</span></a></li>
+            <li><a class="folder-item" href="index.html#project-pharmamind" data-window-id="project-pharmamind"><img src="img/simgeler/pharmamind.svg" alt="" width="48" height="48"><span data-i18n="window.project-pharmamind">PharmaMind AI</span></a></li>
+            <li><a class="folder-item" href="index.html#project-kids" data-window-id="project-kids"><img src="img/simgeler/kids.svg" alt="" width="48" height="48"><span data-i18n="window.project-kids">Kids Activity Planner</span></a></li>
+            <li><a class="folder-item" href="index.html#project-recipe" data-window-id="project-recipe"><img src="img/simgeler/recipe.svg" alt="" width="48" height="48"><span data-i18n="window.project-recipe">Recipe and Nutrition Tracker</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+      </div>
+    </section>
+
+    <section class="window" data-window-id="project-nominal" aria-labelledby="window-project-nominal-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/nominal.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-project-nominal-title" data-i18n="window.project-nominal">Nominal</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.nominal.meta">NASA Space Apps Challenge 2026 · Takım SPARK HUB</p>
+            <h3 class="project-title">Nominal</h3>
+            <p class="project-award" data-i18n="projects.nominal.award">Ankara yerel etkinliğinde 8.</p>
+            <p class="project-desc" data-i18n="projects.nominal.desc">Nominal, uzun süreli uzay görevlerinde astronotların sağlığını takip eden bir sistem. Adını, uzay uçuşlarında “her şey yolunda” anlamında kullanılan “nominal” sözcüğünden alıyor. Amaç, bir sağlık sorununu büyümeden fark etmek ve doğru kişiye doğru anda haber vermek. Projeyi, 2026’da dünyadaki yerel etkinlikler arasında en çok takımın yarıştığı ikinci etkinlik olan NASA Space Apps Ankara’da sunduk ve 8. olduk.</p>
+            <p class="project-desc" data-i18n="projects.nominal.more">Her astronot önce kendi değerlerini kendi ekranında görür. Bir değer kötüleşirse uyarı adım adım büyür: önce astronota, sonra ekibin sağlık sorumlusuna, gerçekten kritikse Dünya’daki uçuş hekimlerine ulaşır. Komutan kişisel sağlık verilerini değil, yalnızca kimin göreve hazır olduğunu görür. Güneş patlaması gibi uzay havası olayları NASA’nın açık verilerinden izlenir ve radyasyon riski olduğunda ekip uyarılır.</p>
+            <ul class="project-tags" aria-label="Konular" data-i18n-aria-label="projects.tagsLabel">
+              <li data-i18n="projects.nominal.tag1">sağlık izleme</li>
+              <li data-i18n="projects.nominal.tag2">NASA açık verisi</li>
+              <li>hackathon</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://nominal.rteuceng.com" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.demo">Canlı demo</span> <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://github.com/muratcanaykan/nominal" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="window" data-window-id="project-pharmamind" aria-labelledby="window-project-pharmamind-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/pharmamind.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-project-pharmamind-title" data-i18n="window.project-pharmamind">PharmaMind AI</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.pharmacy.meta">DELTA BİGG projesi kapsamında · 2026 · Masaüstü uygulaması</p>
+            <h3 class="project-title" data-i18n="projects.pharmacy.title">PharmaMind AI</h3>
+            <p class="project-desc" data-i18n="projects.pharmacy.desc">PharmaMind AI, eczanelerin en sık yaşadığı iki sorunu çözmeye çalışan yapay zekâ destekli bir stok yönetimi uygulaması: bazı ilaçların stokta bitmesi, bazılarının ise gereğinden fazla birikmesi. Sistem, geçmiş satışlara bakarak hangi üründen ne kadar satılacağını tahmin eder ve eczacıya ne zaman, ne kadar sipariş vermesi gerektiğini önerir.</p>
+            <p class="project-desc" data-i18n="projects.pharmacy.more">Ana ekranda toplam ürün ve stok sayısı ile kritik seviyeye düşen ürünler özet kartlar hâlinde görünür. Bir ilaç arandığında, onu stokta bulunduran eczaneler en uygun fiyattan başlayarak listelenir. Tahminleri, fiyat, mevcut stok, haftanın günü ve ürün kategorisi gibi bilgilerden öğrenen bir yapay zekâ modeli (Random Forest) yapar; uygulama bir ürün için günlük ve 7 günlük talep tahmini verebilir.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>Python</li>
+              <li>scikit-learn</li>
+              <li>pandas</li>
+              <li>SQLite</li>
+              <li>Tkinter</li>
+            </ul>
+          </article>
+      </div>
+    </section>
+
+    <section class="window" data-window-id="project-kids" aria-labelledby="window-project-kids-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/kids.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-project-kids-title" data-i18n="window.project-kids">Kids Activity Planner</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.kids.meta">CEN206 · Mart 2026 · Takım projesi</p>
+            <h3 class="project-title">Kids Activity Planner</h3>
+            <p class="project-desc" data-i18n="projects.kids.desc">Kids Activity Planner, ebeveynlerin çocuklarının okul dışı etkinliklerini tek yerden planlaması için geliştirdiğimiz bir konsol uygulaması. Kurs, spor, ödev ya da oyun saati gibi etkinlikleri her çocuk için ayrı ayrı takip etmeyi kolaylaştırıyor.</p>
+            <p class="project-desc" data-i18n="projects.kids.more">Ebeveyn önce çocuklarını ekler, sonra her biri için etkinlikleri tarih ve saatiyle girer, gerektiğinde günceller ya da siler. Aynı çocuğa aynı saatte iki etkinlik yazılırsa uygulama bunu fark edip uyarır; “bugünün planı” ekranı günün programını tek bakışta gösterir. Uygulama ilk açılışta kişisel veriler için izin ister. Veriler ister basit bir dosyada, ister SQLite ya da MySQL veritabanında saklanabilir ve bu seçim program içinden değiştirilebilir.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>Java</li>
+              <li>Maven</li>
+              <li>JUnit 5</li>
+              <li>SQLite</li>
+              <li>MySQL</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/eceiremsas/cen206-2025-2026-16-eceirem-sas-java" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="window" data-window-id="project-recipe" aria-labelledby="window-project-recipe-title">
+      <header class="window-titlebar">
+        <img class="window-icon" src="img/simgeler/recipe.svg" alt="" width="16" height="16">
+        <p class="window-title" id="window-project-recipe-title" data-i18n="window.project-recipe">Recipe and Nutrition Tracker</p>
+        <div class="window-controls">
+          <button type="button" class="window-button" data-action="minimize" data-i18n-aria-label="window.minimize" aria-label="Küçült"><span aria-hidden="true">_</span></button>
+          <button type="button" class="window-button" data-action="maximize" data-i18n-aria-label="window.maximize" aria-label="Büyüt"><span aria-hidden="true">□</span></button>
+          <button type="button" class="window-button" data-action="close" data-i18n-aria-label="window.close" aria-label="Kapat"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="window-body">
+          <article class="project">
+            <p class="project-meta" data-i18n="projects.recipe.meta">CEN207 · Ocak 2026 · Takım projesi</p>
+            <h3 class="project-title">Recipe and Nutrition Tracker</h3>
+            <p class="project-desc" data-i18n="projects.recipe.desc">Recipe and Nutrition Tracker, tariflerini saklamak, kalorilerini takip etmek ve haftalık yemek planı hazırlamak isteyenler için bir konsol uygulaması. Veri Yapıları dersi için geliştirdiğimiz bu projede amaç, derste öğrendiğimiz yapıları gerçek bir senaryoda kullanmaktı.</p>
+            <p class="project-desc" data-i18n="projects.recipe.more">Kullanıcı tarif ekler; her tarifin kalorisi, hazırlanma süresi ve malzemeleri tutulur. Tarifler adıyla ya da kategorisiyle hızlıca bulunur, kaloriye veya süreye göre sıralanır ve benzer tarifler birbirine bağlanarak öneri yapılabilir. Haftalık yemek planı sırayla oluşturulur ve yapılan son işlemler geri alınabilir. Bu işlevlerin her biri, ilgili veri yapısıyla (hash tablosu, heap, graf, kuyruk, yığın gibi) gerçekleştirildi.</p>
+            <ul class="project-tags" aria-label="Kullanılan teknolojiler" data-i18n-aria-label="projects.techLabel">
+              <li>C</li>
+              <li>C++</li>
+              <li>CMake</li>
+              <li>GoogleTest</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/eceiremsas/cen207-2025-2026-71-eceirem-sas-cpp" target="_blank" rel="noopener noreferrer" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <header class="taskbar" id="taskbar" aria-label="Görev çubuğu" data-i18n-aria-label="taskbar.label">
+    <button class="start-button" id="start-button" type="button" aria-controls="start-menu" aria-expanded="false"><img src="img/simgeler/kullanici.svg" alt="" width="24" height="24"><span data-i18n="start.label">başlat</span></button>
+    <div class="start-menu" id="start-menu">
+      <nav aria-label="Ana gezinme" data-i18n-aria-label="nav.label">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="ozgecmis.html" data-i18n="nav.resume">Özgeçmiş</a></li>
+          <li><a class="nav-link" href="iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+      </nav>
+      <footer class="start-menu-footer">
+        <p>© 2026 Ece İrem Şaş</p>
+        <p data-i18n="footer.course">CEN303 Web Mobil Programlama — Final Projesi</p>
+      </footer>
     </div>
-  </footer>
+    <ul class="taskbar-windows" id="taskbar-windows"></ul>
+    <div class="tray">
+      <button class="control-button" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="control-button" id="theme-toggle" type="button" aria-label="Açık temaya geç">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <time class="tray-clock" id="tray-clock"></time>
+    </div>
+  </header>
 
   <script src="js/i18n.js?v=20261202"></script>
+  <script src="js/window-logic.js?v=20261202"></script>
   <script src="js/main.js?v=20261202"></script>
 </body>
 </html>
