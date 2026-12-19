@@ -386,6 +386,18 @@ textarea:focus-visible,
   text-align: center;
 }
 
+.window-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100%;
+  padding: 24px;
+  color: var(--error);
+  text-align: center;
+}
+
 /* ---------- 5. Görev çubuğu ---------- */
 /* JS'siz temel: sayfanın sonunda duran statik bir çubuk; başlat menüsü açık görünür */
 .taskbar {
