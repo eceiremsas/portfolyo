@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050b24"/>
+      <stop offset="1" stop-color="#1b2f6b"/>
+    </linearGradient>
+    <linearGradient id="tepeArka" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5a35"/>
+      <stop offset="1" stop-color="#12391f"/>
+    </linearGradient>
+    <linearGradient id="tepeOn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#153f26"/>
+      <stop offset="1" stop-color="#0a2314"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#gok)"/>
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="2"/>
+    <circle cx="260" cy="200" r="1.5"/>
+    <circle cx="340" cy="60" r="2.5"/>
+    <circle cx="470" cy="150" r="1.5"/>
+    <circle cx="580" cy="80" r="2"/>
+    <circle cx="660" cy="260" r="1.5"/>
+    <circle cx="760" cy="130" r="2.5"/>
+    <circle cx="880" cy="60" r="1.5"/>
+    <circle cx="960" cy="210" r="2"/>
+    <circle cx="1060" cy="110" r="1.5"/>
+    <circle cx="1180" cy="250" r="2"/>
+    <circle cx="1290" cy="70" r="2.5"/>
+    <circle cx="1400" cy="180" r="1.5"/>
+    <circle cx="1500" cy="100" r="2"/>
+    <circle cx="1550" cy="280" r="1.5"/>
+    <circle cx="60" cy="300" r="1.5"/>
+    <circle cx="180" cy="380" r="2"/>
+    <circle cx="420" cy="320" r="1.5"/>
+    <circle cx="540" cy="400" r="2"/>
+    <circle cx="840" cy="340" r="1.5"/>
+    <circle cx="1120" cy="380" r="2"/>
+    <circle cx="1340" cy="360" r="1.5"/>
+  </g>
+  <circle cx="1230" cy="190" r="62" fill="#f3efd2"/>
+  <circle cx="1252" cy="176" r="56" fill="#0c1a45" opacity="0.35"/>
+  <path d="M0 640 C 250 520 560 500 860 590 C 1150 680 1400 600 1600 540 L1600 1000 L0 1000 Z" fill="url(#tepeArka)"/>
+  <path d="M0 780 C 220 690 520 680 800 760 C 1100 850 1380 800 1600 700 L1600 1000 L0 1000 Z" fill="url(#tepeOn)"/>
+</svg>

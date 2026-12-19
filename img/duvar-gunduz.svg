@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c6fd1"/>
+      <stop offset="1" stop-color="#8cc8f5"/>
+    </linearGradient>
+    <linearGradient id="tepeArka" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6cc04a"/>
+      <stop offset="1" stop-color="#3f9a2f"/>
+    </linearGradient>
+    <linearGradient id="tepeOn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb338"/>
+      <stop offset="1" stop-color="#1f7a22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#gok)"/>
+  <g fill="#ffffff" opacity="0.92">
+    <ellipse cx="300" cy="190" rx="150" ry="38"/>
+    <ellipse cx="220" cy="170" rx="90" ry="40"/>
+    <ellipse cx="380" cy="168" rx="80" ry="36"/>
+    <ellipse cx="1080" cy="120" rx="170" ry="40"/>
+    <ellipse cx="1000" cy="98" rx="90" ry="38"/>
+    <ellipse cx="1170" cy="96" rx="80" ry="34"/>
+    <ellipse cx="760" cy="330" rx="120" ry="26"/>
+    <ellipse cx="700" cy="316" rx="60" ry="26"/>
+    <ellipse cx="1420" cy="320" rx="140" ry="30"/>
+    <ellipse cx="1360" cy="302" rx="70" ry="28"/>
+  </g>
+  <path d="M0 640 C 250 520 560 500 860 590 C 1150 680 1400 600 1600 540 L1600 1000 L0 1000 Z" fill="url(#tepeArka)"/>
+  <path d="M0 780 C 220 690 520 680 800 760 C 1100 850 1380 800 1600 700 L1600 1000 L0 1000 Z" fill="url(#tepeOn)"/>
+</svg>
