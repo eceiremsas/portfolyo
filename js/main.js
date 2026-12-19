@@ -135,8 +135,8 @@
     }
 
     function updateLanguageButton() {
-      languageButton.textContent = currentLanguage === "tr" ? "EN" : "TR";
-      languageButton.setAttribute("aria-label", translate("lang.switch"));
+      languageButton.textContent = currentLanguage.toUpperCase(); // etkin dil
+      ["aria-label", "title"].forEach(function (name) { languageButton.setAttribute(name, translate("lang.switch")); });
     }
 
     languageButton.addEventListener("click", function () {
