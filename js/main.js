@@ -1,6 +1,8 @@
 /*
  * Ece İrem Şaş — Portfolyo
- * Tema, dil, mobil menü, özgeçmiş verisinin yüklenmesi ve iletişim formu.
+ * Tema, dil, başlat menüsü, saat, özgeçmiş verisinin yüklenmesi ve iletişim formu.
+ * İçerik modülleri bir kök öğe alır ve pencere yöneticisinin sonradan eklediği
+ * pencerelerde de çalışır (window.PortfolioApp).
  * Kullanıcıdan ya da veri dosyasından gelen tüm metinler textContent ile yazılır.
  */
 (function () {
@@ -86,24 +88,41 @@
 
   /* ---------- Dil ---------- */
 
-  function applyStaticTranslations() {
-    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+  /** Kök öğenin kendisi ve altındaki, seçiciye uyan öğeleri döndürür. */
+  function findIncludingRoot(root, selector) {
+    const matches = Array.from(root.querySelectorAll(selector));
+    if (root.matches && root.matches(selector)) {
+      matches.unshift(root);
+    }
+    return matches;
+  }
+
+  /** Kök öğe (varsayılan: belge) içindeki data-i18n işaretli metinleri çevirir. */
+  function applyTranslations(root) {
+    const scope = root || document;
+
+    findIncludingRoot(scope, "[data-i18n]").forEach(function (element) {
       element.textContent = translate(element.getAttribute("data-i18n"));
     });
 
     TRANSLATABLE_ATTRIBUTES.forEach(function (attributeName) {
       const dataAttribute = "data-i18n-" + attributeName;
-      document.querySelectorAll("[" + dataAttribute + "]").forEach(function (element) {
+      findIncludingRoot(scope, "[" + dataAttribute + "]").forEach(function (element) {
         element.setAttribute(attributeName, translate(element.getAttribute(dataAttribute)));
       });
     });
+  }
+
+  /** Dil değişince çağrılacak işleyici ekler (sonradan eklenen pencereler de kullanır). */
+  function onLanguageChange(handler) {
+    languageChangeHandlers.push(handler);
   }
 
   function setLanguage(language) {
     currentLanguage = language;
     rootElement.lang = language;
     writeStorage(STORAGE_KEYS.language, language);
-    applyStaticTranslations();
+    applyTranslations(document);
     languageChangeHandlers.forEach(function (handler) {
       handler();
     });
@@ -152,57 +171,88 @@
     updateThemeButton();
   }
 
-  /* ---------- Mobil menü ---------- */
+  /* ---------- Başlat menüsü ve saat ---------- */
 
-  function initMobileMenu() {
-    const headerElement = document.getElementById("site-header");
-    const menuButton = document.getElementById("menu-toggle");
-    if (!headerElement || !menuButton) {
+  function initStartMenu() {
+    const startButton = document.getElementById("start-button");
+    const startMenu = document.getElementById("start-menu");
+    if (!startButton || !startMenu) {
       return;
     }
 
-    function setMenuOpen(isOpen) {
-      headerElement.classList.toggle("nav-open", isOpen);
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", translate(isOpen ? "menu.close" : "menu.open"));
-    }
-
     function isMenuOpen() {
-      return headerElement.classList.contains("nav-open");
+      return rootElement.classList.contains("start-menu-open");
     }
 
-    menuButton.addEventListener("click", function () {
+    function renderMenuState() {
+      const isOpen = isMenuOpen();
+      startButton.setAttribute("aria-expanded", String(isOpen));
+      startButton.setAttribute("aria-label", translate(isOpen ? "start.close" : "start.open"));
+    }
+
+    function setMenuOpen(isOpen) {
+      rootElement.classList.toggle("start-menu-open", isOpen);
+      renderMenuState();
+    }
+
+    startButton.addEventListener("click", function () {
       setMenuOpen(!isMenuOpen());
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && isMenuOpen()) {
         setMenuOpen(false);
-        menuButton.focus();
+        startButton.focus();
+        // Pencere yöneticisi, işaretlenmiş Escape olaylarını yok sayar.
+        event.preventDefault();
       }
     });
 
     document.addEventListener("click", function (event) {
-      if (isMenuOpen() && !headerElement.contains(event.target)) {
+      if (!isMenuOpen()) {
+        return;
+      }
+      const clickedLink = event.target.closest && event.target.closest("#start-menu a");
+      if (clickedLink || (!startMenu.contains(event.target) && !startButton.contains(event.target))) {
         setMenuOpen(false);
       }
     });
 
-    languageChangeHandlers.push(function () {
-      setMenuOpen(isMenuOpen());
-    });
+    languageChangeHandlers.push(renderMenuState);
     setMenuOpen(false);
+  }
+
+  /** Görev çubuğundaki saati HH:MM olarak gösterir; 30 saniyede bir ve dil değişince yenilenir. */
+  function initTrayClock() {
+    const clockElement = document.getElementById("tray-clock");
+    if (!clockElement) {
+      return;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      clockElement.textContent = now.toLocaleTimeString(currentLanguage, {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      clockElement.setAttribute("datetime", now.toISOString());
+    }
+
+    window.setInterval(updateClock, 30000);
+    languageChangeHandlers.push(updateClock);
+    updateClock();
   }
 
   /* ---------- Ana sayfa: fotoğraf ---------- */
 
   /** Fotoğraf dosyası yüklenemezse kırık görsel yerine alanı gizler. */
-  function initPortrait() {
-    const portraitFigure = document.getElementById("portrait");
-    const portraitImage = document.getElementById("portrait-image");
-    if (!portraitFigure || !portraitImage) {
+  function initPortrait(root) {
+    const portraitFigure = root.querySelector("#portrait");
+    const portraitImage = root.querySelector("#portrait-image");
+    if (!portraitFigure || !portraitImage || portraitFigure.dataset.initialized === "true") {
       return;
     }
+    portraitFigure.dataset.initialized = "true";
 
     function hidePortrait() {
       portraitFigure.hidden = true;
@@ -220,13 +270,14 @@
    * Durağan sinyal görselinin yerine aynı FM sinyalini SVG olarak çizer.
    * İmleç üzerindeyken dalga akar, imlecin yakınında genliği artar ve imlece doğru eğilir.
    */
-  function initInteractiveSignal() {
-    const signalFigure = document.querySelector(".signal");
+  function initInteractiveSignal(root) {
+    const signalFigure = root.querySelector(".signal");
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!signalFigure || prefersReducedMotion) {
+    if (!signalFigure || prefersReducedMotion || signalFigure.dataset.initialized === "true") {
       return;
     }
+    signalFigure.dataset.initialized = "true";
 
     const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
     const VIEW_WIDTH = 1200;
@@ -372,23 +423,24 @@
     return String(isoMonth);
   }
 
-  function initResumePage() {
-    const certificateList = document.getElementById("certificate-list");
-    if (!certificateList) {
+  function initResumePage(root) {
+    const certificateList = root.querySelector("#certificate-list");
+    if (!certificateList || certificateList.dataset.initialized === "true") {
       return;
     }
+    certificateList.dataset.initialized = "true";
 
-    const statusBox = document.getElementById("resume-status");
-    const statusText = document.getElementById("resume-status-text");
-    const statusSpinner = document.getElementById("resume-spinner");
-    const retryButton = document.getElementById("resume-retry");
-    const contentBox = document.getElementById("resume-content");
-    const experienceList = document.getElementById("experience-list");
-    const educationList = document.getElementById("education-list");
-    const filterList = document.getElementById("certificate-filters");
-    const searchInput = document.getElementById("certificate-search");
-    const countText = document.getElementById("certificate-count");
-    const emptyText = document.getElementById("certificate-empty");
+    const statusBox = root.querySelector("#resume-status");
+    const statusText = root.querySelector("#resume-status-text");
+    const statusSpinner = root.querySelector("#resume-spinner");
+    const retryButton = root.querySelector("#resume-retry");
+    const contentBox = root.querySelector("#resume-content");
+    const experienceList = root.querySelector("#experience-list");
+    const educationList = root.querySelector("#education-list");
+    const filterList = root.querySelector("#certificate-filters");
+    const searchInput = root.querySelector("#certificate-search");
+    const countText = root.querySelector("#certificate-count");
+    const emptyText = root.querySelector("#certificate-empty");
 
     const resumeState = {
       status: "loading",
@@ -576,20 +628,21 @@
 
   /* ---------- İletişim formu ---------- */
 
-  function initContactForm() {
-    const contactForm = document.getElementById("contact-form");
-    if (!contactForm) {
+  function initContactForm(root) {
+    const contactForm = root.querySelector("#contact-form");
+    if (!contactForm || contactForm.dataset.initialized === "true") {
       return;
     }
+    contactForm.dataset.initialized = "true";
 
-    const nameInput = document.getElementById("contact-name");
-    const emailInput = document.getElementById("contact-email");
-    const messageInput = document.getElementById("contact-message");
-    const messageCounter = document.getElementById("contact-message-counter");
-    const successBox = document.getElementById("form-success");
-    const successTitle = document.getElementById("form-success-title");
-    const successBody = document.getElementById("form-success-body");
-    const successLink = document.getElementById("form-success-link");
+    const nameInput = root.querySelector("#contact-name");
+    const emailInput = root.querySelector("#contact-email");
+    const messageInput = root.querySelector("#contact-message");
+    const messageCounter = root.querySelector("#contact-message-counter");
+    const successBox = root.querySelector("#form-success");
+    const successTitle = root.querySelector("#form-success-title");
+    const successBody = root.querySelector("#form-success-body");
+    const successLink = root.querySelector("#form-success-link");
 
     const MESSAGE_MAX_LENGTH = Number(messageInput.getAttribute("maxlength")) || 1000;
     let lastSubmission = null;
@@ -598,7 +651,7 @@
     const fields = [
       {
         input: nameInput,
-        errorElement: document.getElementById("contact-name-error"),
+        errorElement: root.querySelector("#contact-name-error"),
         validate: function (value) {
           if (!value) {
             return "form.error.nameRequired";
@@ -608,7 +661,7 @@
       },
       {
         input: emailInput,
-        errorElement: document.getElementById("contact-email-error"),
+        errorElement: root.querySelector("#contact-email-error"),
         validate: function (value) {
           if (!value) {
             return "form.error.emailRequired";
@@ -618,7 +671,7 @@
       },
       {
         input: messageInput,
-        errorElement: document.getElementById("contact-message-error"),
+        errorElement: root.querySelector("#contact-message-error"),
         validate: function (value) {
           if (!value) {
             return "form.error.messageRequired";
@@ -760,12 +813,29 @@
 
   /* ---------- Başlangıç ---------- */
 
-  applyStaticTranslations();
+  /** Kök öğedeki (belge ya da içe aktarılmış pencere) içerik modüllerini başlatır. */
+  function initContent(root) {
+    const scope = root || document;
+    initPortrait(scope);
+    initInteractiveSignal(scope);
+    initResumePage(scope);
+    initContactForm(scope);
+  }
+
+  window.PortfolioApp = {
+    initContent: initContent,
+    applyTranslations: applyTranslations,
+    translate: translate,
+    onLanguageChange: onLanguageChange
+  };
+
+  applyTranslations(document);
   initLanguageToggle();
   initThemeToggle();
-  initMobileMenu();
-  initPortrait();
-  initInteractiveSignal();
-  initResumePage();
-  initContactForm();
+  initStartMenu();
+  initTrayClock();
+  initContent(document);
+  if (window.WindowManager && typeof window.WindowManager.start === "function") {
+    window.WindowManager.start();
+  }
 })();
