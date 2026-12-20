@@ -1299,6 +1299,18 @@ html:not(.js) .window-controls {
   color: var(--text-muted);
 }
 
+/* Botlar için gizli kutu: ekranda ve ekran okuyucuda görünmez. */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-send-error {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
 .form-success {
   display: grid;
   justify-items: start;

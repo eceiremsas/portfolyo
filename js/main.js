@@ -16,6 +16,10 @@
   const SUPPORTED_LANGUAGES = ["tr", "en"];
   const DATA_URL = "data/data.json";
   const CONTACT_EMAIL = "eceiremsas1@gmail.com";
+  // Web3Forms erişim anahtarı tasarım gereği herkese açıktır; yalnızca kayıtlı adrese ileti gönderir.
+  const WEB3FORMS_ACCESS_KEY = "fb7b70d0-8da9-48cd-87aa-d95f5d8e7f89";
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const TRANSLATABLE_ATTRIBUTES = ["aria-label", "placeholder", "alt", "content"];
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -642,10 +646,16 @@
     const successBox = root.querySelector("#form-success");
     const successTitle = root.querySelector("#form-success-title");
     const successBody = root.querySelector("#form-success-body");
-    const successLink = root.querySelector("#form-success-link");
+    const submitButton = contactForm.querySelector("button[type='submit']");
+    const honeypotInput = contactForm.querySelector("input[name='botcheck']");
+    const sendErrorBox = root.querySelector("#form-send-error");
+    const sendErrorText = root.querySelector("#form-send-error-text");
+    const sendErrorLink = root.querySelector("#form-send-error-link");
 
     const MESSAGE_MAX_LENGTH = Number(messageInput.getAttribute("maxlength")) || 1000;
     let lastSubmission = null;
+    let failedSubmission = null;
+    let isSending = false;
 
     /** Her alan için: hata yoksa null, varsa çeviri anahtarı döndüren kurallar. */
     const fields = [
@@ -733,32 +743,110 @@
       }
     }
 
-    function renderSuccess() {
-      if (!lastSubmission) {
-        successBox.hidden = true;
-        return;
-      }
-      const mailSubject = translate("form.mailSubject", { name: lastSubmission.name });
-      const mailBody = lastSubmission.message + "\n\n" + lastSubmission.name + "\n" + lastSubmission.email;
-
-      successTitle.textContent = translate("form.success.title", { name: lastSubmission.name });
-      successBody.textContent = translate("form.success.body");
-      successLink.textContent = translate("form.success.link");
-      successLink.href =
+    /** Gönderilemeyen mesaj için e-posta uygulamasında açılacak bağlantı. */
+    function buildMailtoHref(submission) {
+      const mailSubject = translate("form.mailSubject", { name: submission.name });
+      const mailBody = submission.message + "\n\n" + submission.name + "\n" + submission.email;
+      return (
         "mailto:" +
         CONTACT_EMAIL +
         "?subject=" +
         encodeURIComponent(mailSubject) +
         "&body=" +
-        encodeURIComponent(mailBody);
+        encodeURIComponent(mailBody)
+      );
+    }
+
+    function renderSuccess() {
+      if (!lastSubmission) {
+        successBox.hidden = true;
+        return;
+      }
+      successTitle.textContent = translate("form.success.title", { name: lastSubmission.name });
+      successBody.textContent = translate("form.success.body");
       successBox.hidden = false;
+    }
+
+    function renderSendError() {
+      if (!failedSubmission) {
+        sendErrorBox.hidden = true;
+        return;
+      }
+      sendErrorText.textContent = translate("form.sendError");
+      sendErrorLink.textContent = translate("form.success.link");
+      sendErrorLink.href = buildMailtoHref(failedSubmission);
+      sendErrorBox.hidden = false;
+    }
+
+    function clearSendError() {
+      if (failedSubmission) {
+        failedSubmission = null;
+        renderSendError();
+      }
+    }
+
+    /** Gönderim sürerken düğme kilitlenir; çift gönderim engellenir. */
+    function setSending(sending) {
+      isSending = sending;
+      submitButton.disabled = sending;
+      submitButton.textContent = translate(sending ? "form.sending" : "form.submit");
+      if (sending) {
+        contactForm.setAttribute("aria-busy", "true");
+      } else {
+        contactForm.removeAttribute("aria-busy");
+      }
+    }
+
+    /** Mesajı Web3Forms ile e-postaya iletir; başarılıysa true döner. */
+    async function sendMessage(submission) {
+      if (!WEB3FORMS_KEY_PATTERN.test(WEB3FORMS_ACCESS_KEY)) {
+        return false;
+      }
+      try {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: submission.name,
+            email: submission.email,
+            message: submission.message,
+            subject: translate("form.mailSubject", { name: submission.name }),
+            from_name: "Portfolyo iletişim formu",
+            botcheck: honeypotInput ? honeypotInput.checked : false
+          })
+        });
+        if (!response.ok) {
+          return false;
+        }
+        const result = await response.json();
+        return result.success === true;
+      } catch (sendError) {
+        return false;
+      }
+    }
+
+    function completeSubmission(submission) {
+      lastSubmission = submission;
+      contactForm.reset();
+      removeStorage(STORAGE_KEYS.contactDraft);
+      updateMessageCounter();
+      renderSuccess();
+      successBox.focus();
     }
 
     // Doğrulama JavaScript ile yapılır; tarayıcının kendi balonları kapatılır.
     contactForm.setAttribute("novalidate", "");
 
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (isSending) {
+        return;
+      }
+      clearSendError();
 
       const invalidFields = fields.filter(function (field) {
         return !validateField(field);
@@ -771,20 +859,35 @@
         return;
       }
 
-      lastSubmission = {
+      const submission = {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
         message: messageInput.value.trim()
       };
 
-      contactForm.reset();
-      removeStorage(STORAGE_KEYS.contactDraft);
-      updateMessageCounter();
+      // Gizli kutu işaretliyse gönderen bottur: gönderilmeden başarılı gibi davranılır.
+      if (honeypotInput && honeypotInput.checked) {
+        completeSubmission(submission);
+        return;
+      }
+
+      lastSubmission = null;
       renderSuccess();
-      successBox.focus();
+      setSending(true);
+      const sent = await sendMessage(submission);
+      setSending(false);
+
+      if (sent) {
+        completeSubmission(submission);
+      } else {
+        // Gönderilemezse form ve taslak korunur; e-posta bağlantısı sunulur.
+        failedSubmission = submission;
+        renderSendError();
+      }
     });
 
     contactForm.addEventListener("input", function (event) {
+      clearSendError();
       saveDraft();
       updateMessageCounter();
 
@@ -805,6 +908,10 @@
       });
       updateMessageCounter();
       renderSuccess();
+      renderSendError();
+      if (isSending) {
+        setSending(true);
+      }
     });
 
     restoreDraft();

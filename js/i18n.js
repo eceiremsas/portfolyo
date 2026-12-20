@@ -124,7 +124,9 @@ const TRANSLATIONS = {
     "form.email": "E-posta",
     "form.message": "Mesaj",
     "form.submit": "Gönder",
-    "form.draftNote": "Yazdıkların taslak olarak bu tarayıcıda saklanır.",
+    "form.sending": "Gönderiliyor…",
+    "form.draftNote":
+      "Mesajın Web3Forms aracılığıyla e-postama iletilir; yazdıkların gönderene kadar bu tarayıcıda taslak olarak saklanır.",
     "form.counter": "{count} / {max}",
     "form.error.nameRequired": "Lütfen adını ve soyadını yaz.",
     "form.error.nameShort": "Ad Soyad en az 2 karakter olmalı.",
@@ -132,9 +134,10 @@ const TRANSLATIONS = {
     "form.error.emailInvalid": "Geçerli bir e-posta adresi yaz (ör. ad@ornek.com).",
     "form.error.messageRequired": "Lütfen bir mesaj yaz.",
     "form.error.messageShort": "Mesaj en az 10 karakter olmalı.",
-    "form.success.title": "Teşekkürler {name}, mesajın hazır.",
-    "form.success.body":
-      "Bu site statik olduğu için mesajlar bir sunucuda saklanmaz. Mesajını göndermek için aşağıdaki bağlantıyla e-posta uygulamanı aç.",
+    "form.success.title": "Teşekkürler {name}, mesajın gönderildi!",
+    "form.success.body": "Mesajın bana ulaştı. En kısa sürede e-postana dönüş yapacağım.",
+    "form.sendError":
+      "Mesaj gönderilemedi. Bağlantını kontrol edip tekrar dene ya da doğrudan e-posta gönder.",
     "form.success.link": "E-posta uygulamasında aç",
     "form.mailSubject": "Portfolyo sitesinden mesaj — {name}",
 
@@ -262,7 +265,9 @@ const TRANSLATIONS = {
     "form.email": "Email",
     "form.message": "Message",
     "form.submit": "Send",
-    "form.draftNote": "What you type is kept as a draft in this browser.",
+    "form.sending": "Sending…",
+    "form.draftNote":
+      "Your message is delivered to my inbox via Web3Forms; until you send it, it is kept as a draft in this browser.",
     "form.counter": "{count} / {max}",
     "form.error.nameRequired": "Please enter your full name.",
     "form.error.nameShort": "Full name must be at least 2 characters.",
@@ -270,9 +275,10 @@ const TRANSLATIONS = {
     "form.error.emailInvalid": "Enter a valid email address (e.g. name@example.com).",
     "form.error.messageRequired": "Please write a message.",
     "form.error.messageShort": "The message must be at least 10 characters.",
-    "form.success.title": "Thank you {name}, your message is ready.",
-    "form.success.body":
-      "This is a static site, so messages are not stored on a server. To send your message, open your email app with the link below.",
+    "form.success.title": "Thank you {name}, your message was sent!",
+    "form.success.body": "Your message reached me. I'll reply to your e-mail as soon as I can.",
+    "form.sendError":
+      "The message could not be sent. Check your connection and try again, or send me an e-mail directly.",
     "form.success.link": "Open in email app",
     "form.mailSubject": "Message from the portfolio site — {name}",
 
