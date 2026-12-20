@@ -93,7 +93,7 @@ Satır numaraları teslim edilen sürüme göredir.
 |---|---|
 | `fetch` ve `async/await` ile veri çekme | `js/main.js` 589–606 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun Web3Forms'a gönderimi: `js/main.js` 801–830 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 383–405 (`fetchPageDocument`, `fetch` + `DOMParser`) |
 | Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 467–477 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 789–798 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 770–779 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 341–380 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
-| `localStorage` | `js/main.js` 32–54 (okuma, yazma, silme); tema tercihi: 170; dil tercihi: 125–133 (`setLanguage`); form taslağı: 717–744 (gönderilemezse korunur, gönderilince 835'te silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 900 (açılışta okuma); ilk yükleme: `js/prefs.js` |
+| `localStorage` | `js/main.js` 32–54 (okuma, yazma, silme); tema tercihi: 170; dil tercihi: 125–133 (`setLanguage`); form taslağı: 717–744 (gönderilemezse korunur, gönderilince 835'te silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
 
 ### JavaScript: form (`js/main.js`)
 

@@ -84,9 +84,9 @@ test("parseSavedState geçerli girdi ve gidiş-dönüş", () => {
 });
 
 test("resolveStartupWindows: kayıtsız masaüstü", () => {
-  const index = logic.resolveStartupWindows({ page: "index.html", mode: "desktop", saved: null });
-  assert.deepEqual(ids(index), ["about", "projects"]);
-  assert.ok(index.every((w) => w.minimized === false && w.position === null));
+  assert.deepEqual(logic.resolveStartupWindows({ page: "index.html", mode: "desktop", saved: null }), []);
+  const resume = logic.resolveStartupWindows({ page: "ozgecmis.html", mode: "desktop", saved: null });
+  assert.ok(resume.every((w) => w.minimized === false && w.position === null));
   assert.deepEqual(
     ids(logic.resolveStartupWindows({ page: "ozgecmis.html", mode: "desktop", saved: null })),
     ["resume"]
@@ -104,25 +104,27 @@ test("resolveStartupWindows: kayıtlı durum masaüstünde", () => {
   assert.equal(result[0].position.x, 300);
   assert.equal(result[1].minimized, false);
 
-  // index.html: yalnız about zorlanır, projects kayıtlıysa korunur
-  const onIndex = logic.resolveStartupWindows({
-    page: "index.html", mode: "desktop", saved: { windows: [entry("resume")] }
+  // Kayıtlı ana pencere önceki boyut ve konumunu korur
+  const onContact = logic.resolveStartupWindows({
+    page: "iletisim.html", mode: "desktop",
+    saved: { windows: [entry("contact", { maximized: true }), entry("projects")] }
   });
-  assert.deepEqual(ids(onIndex), ["resume", "about"]);
-  const withProjects = logic.resolveStartupWindows({
+  assert.deepEqual(ids(onContact), ["projects", "contact"]);
+  assert.equal(onContact[1].maximized, true);
+  assert.deepEqual(onContact[1].position, { x: 100, y: 50 });
+
+  // index.html kayıt olsa bile boş masaüstüyle açılır
+  assert.deepEqual(logic.resolveStartupWindows({
     page: "index.html", mode: "desktop",
-    saved: { windows: [entry("about", { maximized: true }), entry("projects"), entry("contact")] }
-  });
-  assert.deepEqual(ids(withProjects), ["projects", "contact", "about"]);
-  assert.equal(withProjects[2].maximized, true);
-  assert.deepEqual(withProjects[2].position, { x: 100, y: 50 });
+    saved: { windows: [entry("about"), entry("projects"), entry("contact")] }
+  }), []);
 });
 
 test("resolveStartupWindows: telefon", () => {
   const onIndex = logic.resolveStartupWindows({
     page: "index.html", mode: "phone", saved: { windows: [entry("resume")] }
   });
-  assert.deepEqual(onIndex, [{ id: "resume", minimized: true, maximized: false, position: { x: 100, y: 50 } }]);
+  assert.deepEqual(onIndex, []);
 
   const onContact = logic.resolveStartupWindows({
     page: "iletisim.html", mode: "phone", saved: { windows: [entry("about")] }
@@ -139,9 +141,9 @@ test("resolveStartupWindows: telefon", () => {
 });
 
 test("resolveStartupWindows: pencere iki kez çıkmaz", () => {
-  const saved = { windows: [entry("about"), entry("projects")] };
+  const saved = { windows: [entry("about"), entry("resume")] };
   for (const mode of ["desktop", "tablet", "phone"]) {
-    const result = ids(logic.resolveStartupWindows({ page: "index.html", mode, saved }));
+    const result = ids(logic.resolveStartupWindows({ page: "ozgecmis.html", mode, saved }));
     assert.equal(new Set(result).size, result.length);
   }
 });

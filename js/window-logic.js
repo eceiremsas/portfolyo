@@ -98,15 +98,13 @@
     const primaryId = PAGE_PRIMARY_WINDOW[page] || PAGE_PRIMARY_WINDOW[DEFAULT_PAGE];
     const isPhone = mode === "phone";
 
-    // Sayfanın öne çıkarılacak pencereleri (alttan üste)
-    let forcedIds;
-    if (isPhone) {
-      forcedIds = page === DEFAULT_PAGE ? [] : [primaryId];
-    } else if (page === DEFAULT_PAGE) {
-      forcedIds = savedWindows.length > 0 ? ["about"] : ["about", "projects"];
-    } else {
-      forcedIds = [primaryId];
+    // Ana sayfa her zaman boş masaüstüyle açılır; pencereler simgelerden açılır.
+    if (page === DEFAULT_PAGE) {
+      return [];
     }
+
+    // Sayfanın öne çıkarılacak penceresi (en üstte)
+    const forcedIds = [primaryId];
 
     const result = [];
     for (const item of savedWindows) {
