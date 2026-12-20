@@ -1,31 +1,152 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1c6fd1"/>
-      <stop offset="1" stop-color="#8cc8f5"/>
+    <!-- Gökyüzü: tepede derin mavi, ufukta neredeyse beyaz -->
+    <linearGradient id="gunGok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a45b8"/>
+      <stop offset="0.22" stop-color="#1a68d6"/>
+      <stop offset="0.45" stop-color="#4b95e6"/>
+      <stop offset="0.6" stop-color="#9cc9f2"/>
+      <stop offset="0.7" stop-color="#d9ecfb"/>
     </linearGradient>
-    <linearGradient id="tepeArka" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6cc04a"/>
-      <stop offset="1" stop-color="#3f9a2f"/>
+    <radialGradient id="gunIsik" cx="0.12" cy="0.02" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Çimen renkleri -->
+    <linearGradient id="gunTepe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9dc3e"/>
+      <stop offset="0.12" stop-color="#7cc52c"/>
+      <stop offset="0.4" stop-color="#4ea51f"/>
+      <stop offset="0.75" stop-color="#2f8417"/>
+      <stop offset="1" stop-color="#1c6210"/>
     </linearGradient>
-    <linearGradient id="tepeOn" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4fb338"/>
-      <stop offset="1" stop-color="#1f7a22"/>
+    <linearGradient id="gunUzakTepe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc25e"/>
+      <stop offset="1" stop-color="#5aa336"/>
     </linearGradient>
+    <linearGradient id="gunOnTepe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aae22"/>
+      <stop offset="1" stop-color="#215f0e"/>
+    </linearGradient>
+    <radialGradient id="gunParlak" cx="0.3" cy="0.5" r="0.32">
+      <stop offset="0" stop-color="#e4f57a" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#e4f57a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gunKenar" cx="0.5" cy="0.4" r="0.9">
+      <stop offset="0.65" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#001400" stop-opacity="0.3"/>
+    </radialGradient>
+    <linearGradient id="gunPus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f4ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#e8f4ff" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <!-- Kabarık bulut: bulanık şekil + gürültüyle dağıtma + gölgeli alt -->
+    <filter id="gunBulut" x="-30%" y="-80%" width="160%" height="260%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="5" seed="4" result="gurultu"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="yumusak"/>
+      <feDisplacementMap in="yumusak" in2="gurultu" scale="85" xChannelSelector="R" yChannelSelector="G" result="bulut"/>
+      <feGaussianBlur in="bulut" stdDeviation="1.2"/>
+    </filter>
+    <!-- Rüzgârla uzamış ince tüy bulutlar -->
+    <filter id="gunTuy" x="-20%" y="-150%" width="140%" height="400%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.003 0.05" numOctaves="4" seed="9" result="gurultu"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="yumusak"/>
+      <feDisplacementMap in="yumusak" in2="gurultu" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Çimen dokusu: dikey çizgili ince gürültü -->
+    <filter id="gunDoku" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1 0.12" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 0.04  0 0 0 0 0.18  0 0 0 0 0  0 0 0 1 -0.45"/>
+    </filter>
+    <filter id="gunLeke" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="3" seed="21"/>
+      <feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.25  0 0 0 0 0  0 0 0 1.4 -0.6"/>
+    </filter>
+    <filter id="gunYumusat" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+    <filter id="gunHafif" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <clipPath id="gunTepeKes">
+      <path d="M-20 548 C 120 500 300 462 480 458 C 700 454 900 506 1080 566 C 1260 626 1440 668 1620 684 L1620 1020 L-20 1020 Z"/>
+    </clipPath>
   </defs>
-  <rect width="1600" height="1000" fill="url(#gok)"/>
-  <g fill="#ffffff" opacity="0.92">
-    <ellipse cx="300" cy="190" rx="150" ry="38"/>
-    <ellipse cx="220" cy="170" rx="90" ry="40"/>
-    <ellipse cx="380" cy="168" rx="80" ry="36"/>
-    <ellipse cx="1080" cy="120" rx="170" ry="40"/>
-    <ellipse cx="1000" cy="98" rx="90" ry="38"/>
-    <ellipse cx="1170" cy="96" rx="80" ry="34"/>
-    <ellipse cx="760" cy="330" rx="120" ry="26"/>
-    <ellipse cx="700" cy="316" rx="60" ry="26"/>
-    <ellipse cx="1420" cy="320" rx="140" ry="30"/>
-    <ellipse cx="1360" cy="302" rx="70" ry="28"/>
+
+  <rect width="1600" height="1000" fill="url(#gunGok)"/>
+  <rect width="1600" height="1000" fill="url(#gunIsik)"/>
+
+  <!-- Üst sol köşeden çapraz uzanan tüy bulutlar -->
+  <g filter="url(#gunTuy)" fill="#ffffff">
+    <ellipse cx="300" cy="110" rx="330" ry="22" opacity="0.8" transform="rotate(-6 300 110)"/>
+    <ellipse cx="520" cy="185" rx="260" ry="16" opacity="0.6" transform="rotate(-4 520 185)"/>
+    <ellipse cx="150" cy="235" rx="200" ry="14" opacity="0.55"/>
+    <ellipse cx="760" cy="70" rx="200" ry="14" opacity="0.45"/>
+    <ellipse cx="1250" cy="60" rx="280" ry="18" opacity="0.55" transform="rotate(3 1250 60)"/>
   </g>
-  <path d="M0 640 C 250 520 560 500 860 590 C 1150 680 1400 600 1600 540 L1600 1000 L0 1000 Z" fill="url(#tepeArka)"/>
-  <path d="M0 780 C 220 690 520 680 800 760 C 1100 850 1380 800 1600 700 L1600 1000 L0 1000 Z" fill="url(#tepeOn)"/>
+
+  <!-- Büyük kümülüs bulut kümesi (sağ orta) -->
+  <g filter="url(#gunBulut)">
+    <g fill="#ffffff">
+      <ellipse cx="1120" cy="360" rx="170" ry="80"/>
+      <ellipse cx="1250" cy="300" rx="130" ry="95"/>
+      <ellipse cx="1380" cy="340" rx="150" ry="85"/>
+      <ellipse cx="1500" cy="390" rx="140" ry="60"/>
+      <ellipse cx="1000" cy="410" rx="120" ry="45"/>
+      <ellipse cx="1300" cy="420" rx="260" ry="45"/>
+    </g>
+    <g fill="#a9bfdc" opacity="0.6">
+      <ellipse cx="1260" cy="450" rx="270" ry="26"/>
+    </g>
+  </g>
+  <!-- Sol ufukta küçük bulutlar -->
+  <g filter="url(#gunBulut)">
+    <g fill="#ffffff">
+      <ellipse cx="260" cy="400" rx="150" ry="48"/>
+      <ellipse cx="190" cy="372" rx="80" ry="50"/>
+      <ellipse cx="660" cy="330" rx="90" ry="30"/>
+      <ellipse cx="740" cy="410" rx="70" ry="22"/>
+    </g>
+    <g fill="#b3c7e2" opacity="0.5">
+      <ellipse cx="250" cy="440" rx="160" ry="16"/>
+    </g>
+  </g>
+
+  <!-- Ufuk pusu -->
+  <rect x="0" y="420" width="1600" height="260" fill="url(#gunPus)"/>
+
+  <!-- Arkadaki uzak tepeler -->
+  <path d="M820 600 C 1000 568 1180 560 1360 580 C 1480 594 1560 606 1620 614 L1620 780 L820 780 Z" fill="url(#gunUzakTepe)" filter="url(#gunHafif)"/>
+  <path d="M820 600 C 1000 568 1180 560 1360 580 C 1480 594 1560 606 1620 614 L1620 780 L820 780 Z" fill="#dcefff" opacity="0.25"/>
+
+  <!-- Ana tepe -->
+  <g clip-path="url(#gunTepeKes)">
+    <rect x="0" y="440" width="1600" height="560" fill="url(#gunTepe)"/>
+    <rect x="0" y="440" width="1600" height="560" fill="url(#gunParlak)"/>
+    <!-- sağa inen yamaçta gölge -->
+    <path d="M900 520 C 1100 580 1350 650 1620 690 L1620 1020 L1000 1020 Z" fill="#14520a" opacity="0.18" filter="url(#gunYumusat)"/>
+    <!-- bulut gölgeleri -->
+    <g filter="url(#gunYumusat)" fill="#0c4a08" opacity="0.24">
+      <ellipse cx="1180" cy="770" rx="280" ry="60"/>
+      <ellipse cx="230" cy="890" rx="340" ry="70"/>
+      <ellipse cx="1480" cy="930" rx="220" ry="55"/>
+    </g>
+    <!-- biçilmiş çimen izleri: yamaç boyunca açık şeritler -->
+    <g filter="url(#gunYumusat)" fill="#c6ec5a" opacity="0.16">
+      <path d="M200 520 C 500 520 800 600 1100 700 L1100 740 C 800 650 500 570 200 570 Z"/>
+      <path d="M100 640 C 450 640 800 720 1200 840 L1200 880 C 800 770 450 690 100 690 Z"/>
+    </g>
+    <rect x="0" y="440" width="1600" height="560" filter="url(#gunLeke)" opacity="0.5"/>
+    <rect x="0" y="440" width="1600" height="560" filter="url(#gunDoku)" opacity="0.6"/>
+    <!-- sırtın ışık alan kenarı -->
+    <path d="M-20 548 C 120 500 300 462 480 458 C 700 454 900 506 1080 566 C 1260 626 1440 668 1620 684" fill="none" stroke="#d6f27a" stroke-width="10" opacity="0.5" filter="url(#gunHafif)"/>
+  </g>
+
+  <!-- Ön sol köşede alçak ikinci tepe -->
+  <path d="M-20 880 C 200 840 420 850 620 900 C 720 925 780 960 820 1020 L-20 1020 Z" fill="url(#gunOnTepe)" opacity="0.28" filter="url(#gunHafif)"/>
+
+  <rect width="1600" height="1000" fill="url(#gunKenar)"/>
 </svg>
