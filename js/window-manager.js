@@ -972,7 +972,7 @@
     } finally {
       suppressSave = false;
     }
-    // Sayfanın penceresi açık değilse (telefonda index) Geri tuşu pencere açmasın.
+    // Sayfanın penceresi açık değilse Geri tuşu pencere açmasın.
     const primaryId = logic.PAGE_PRIMARY_WINDOW[page];
     const primaryOpen = startupWindows.some(function (item) {
       return item.id === primaryId && !item.minimized;

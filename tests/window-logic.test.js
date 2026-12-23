@@ -84,7 +84,12 @@ test("parseSavedState geçerli girdi ve gidiş-dönüş", () => {
 });
 
 test("resolveStartupWindows: kayıtsız masaüstü", () => {
-  assert.deepEqual(logic.resolveStartupWindows({ page: "index.html", mode: "desktop", saved: null }), []);
+  for (const mode of ["desktop", "tablet", "phone"]) {
+    assert.deepEqual(
+      logic.resolveStartupWindows({ page: "index.html", mode, saved: null }),
+      [{ id: "about", minimized: false, maximized: false, position: null }]
+    );
+  }
   const resume = logic.resolveStartupWindows({ page: "ozgecmis.html", mode: "desktop", saved: null });
   assert.ok(resume.every((w) => w.minimized === false && w.position === null));
   assert.deepEqual(
@@ -113,18 +118,19 @@ test("resolveStartupWindows: kayıtlı durum masaüstünde", () => {
   assert.equal(onContact[1].maximized, true);
   assert.deepEqual(onContact[1].position, { x: 100, y: 50 });
 
-  // index.html kayıt olsa bile boş masaüstüyle açılır
-  assert.deepEqual(logic.resolveStartupWindows({
+  // index.html kayıt olsa bile yalnızca Hakkımda ile açılır; pencere kayıtlı konumunu korur
+  const onIndex = logic.resolveStartupWindows({
     page: "index.html", mode: "desktop",
-    saved: { windows: [entry("about"), entry("projects"), entry("contact")] }
-  }), []);
+    saved: { windows: [entry("about", { minimized: true }), entry("projects"), entry("contact")] }
+  });
+  assert.deepEqual(onIndex, [{ id: "about", minimized: false, maximized: false, position: { x: 100, y: 50 } }]);
 });
 
 test("resolveStartupWindows: telefon", () => {
   const onIndex = logic.resolveStartupWindows({
     page: "index.html", mode: "phone", saved: { windows: [entry("resume")] }
   });
-  assert.deepEqual(onIndex, []);
+  assert.deepEqual(ids(onIndex), ["about"]);
 
   const onContact = logic.resolveStartupWindows({
     page: "iletisim.html", mode: "phone", saved: { windows: [entry("about")] }
@@ -133,7 +139,6 @@ test("resolveStartupWindows: telefon", () => {
   assert.equal(onContact[0].minimized, true);
   assert.equal(onContact[1].minimized, false);
 
-  assert.deepEqual(logic.resolveStartupWindows({ page: "index.html", mode: "phone", saved: null }), []);
   assert.deepEqual(
     ids(logic.resolveStartupWindows({ page: "ozgecmis.html", mode: "phone", saved: null })),
     ["resume"]

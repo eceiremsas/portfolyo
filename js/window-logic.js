@@ -98,16 +98,13 @@
     const primaryId = PAGE_PRIMARY_WINDOW[page] || PAGE_PRIMARY_WINDOW[DEFAULT_PAGE];
     const isPhone = mode === "phone";
 
-    // Ana sayfa her zaman boş masaüstüyle açılır; pencereler simgelerden açılır.
-    if (page === DEFAULT_PAGE) {
-      return [];
-    }
-
     // Sayfanın öne çıkarılacak penceresi (en üstte)
     const forcedIds = [primaryId];
 
     const result = [];
-    for (const item of savedWindows) {
+    // Ana sayfa sade açılır: yalnızca Hakkımda; öteki kayıtlı pencereler geri yüklenmez.
+    const restoredWindows = page === DEFAULT_PAGE ? [] : savedWindows;
+    for (const item of restoredWindows) {
       if (forcedIds.includes(item.id)) continue;
       result.push({
         id: item.id,
