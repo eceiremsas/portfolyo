@@ -5,7 +5,7 @@
 
 CEN303 Web Mobil Programlama dersi final projesi. Herhangi bir çerçeve ya da kütüphane kullanılmadan, yalnızca HTML, CSS ve JavaScript ile yazılmıştır.
 
-İletişim formundaki mesajlar Web3Forms aracılığıyla e-postama iletilir (Web3Forms erişim anahtarı tasarım gereği herkese açıktır ve yalnızca kayıtlı adrese ileti gönderebilir).
+İletişim formu, API anahtarı gerektirmeyen FormSubmit servisiyle çalışır; mesajlar e-postama iletilir.
 
 ## Sitenin amacı
 
@@ -56,7 +56,7 @@ Satır numaraları teslim edilen sürüme göredir.
 |---|---|
 | En az 3 ayrı sayfa | `index.html`, `ozgecmis.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | `<nav>`: `index.html` 309–315, `ozgecmis.html` 104–110, `iletisim.html` 124–130 (başlat menüsünde) |
-| Anlamsal etiketler | `header`: pencere başlık çubukları (`index.html` 25, 162, 189, 219, 246, 276) ve görev çubuğu (`index.html` 306, `ozgecmis.html` 101, `iletisim.html` 121) · `nav`: yukarıdaki satırlar · `main`: her sayfada 23. satır · `section`: `index.html` 24, 35, 69, 96, 125, 161, 172, 188, 218, 245, 275 · `article`: `index.html` 75, 199, 229, 256, 286; `js/main.js` 482, 496, 550 (dinamik oluşturulan kartlar) · `footer` (başlat menüsü altlığı): `index.html` 316, `ozgecmis.html` 111, `iletisim.html` 131 |
+| Anlamsal etiketler | `header`: pencere başlık çubukları (`index.html` 25, 162, 189, 219, 246, 276) ve görev çubuğu (`index.html` 306, `ozgecmis.html` 101, `iletisim.html` 121) · `nav`: yukarıdaki satırlar · `main`: her sayfada 23. satır · `section`: `index.html` 24, 35, 69, 96, 125, 161, 172, 188, 218, 245, 275 · `article`: `index.html` 75, 199, 229, 256, 286; `js/main.js` 480, 494, 548 (dinamik oluşturulan kartlar) · `footer` (başlat menüsü altlığı): `index.html` 316, `ozgecmis.html` 111, `iletisim.html` 131 |
 | Meta viewport | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `iletisim.html` 75–108. satırlar (`required`, `type="email"`, `minlength`, `maxlength`) |
 | Görsellerde anlamlı `alt` | `index.html` 56. satır (fotoğraf), 62–63. satırlar (sinyal çizimi) |
@@ -81,44 +81,44 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Harici `.js` dosyası, satır içi olay yok | `js/prefs.js`, `js/i18n.js`, `js/window-logic.js`, `js/window-manager.js`, `js/main.js` |
-| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 146, 167, 202, 215, 613, 627 · `keydown`: 206 · `input`: 608, 889 · `submit`: 844 · `error`: 265 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 380, 391, 402, 403. `js/window-manager.js`: `click`: 682, 854, 895 · `dblclick`: 704, 870 · `keydown`: 712, 909 · `pointerdown` / `pointermove` / `pointerup`: 734, 758, 796 · `popstate`: 924 · `resize`: 836 |
-| Veriden `createElement` ile dinamik öğe oluşturma | `js/main.js` 79–86 (yardımcı fonksiyon), 482 ve 496 (deneyim ve eğitim), 549–562 (sertifika kartı); `js/window-manager.js` 272–298 (görev çubuğu düğmesi), 338–377 (pencere iskeleti) |
-| Arama | `js/main.js` 524–538 (`matchesSearch`), 608 (arama kutusu) |
-| Filtreleme | `js/main.js` 540–547 (`getVisibleCertificates`), 613 (filtre düğmeleri) |
-| `classList` ile görünüm değiştirme | `js/main.js` 168–169 (tema), 198 (başlat menüsü), 472 (hata durumu), 512 (etkin filtre); `js/window-manager.js` 225–227 (pencere durumları) |
+| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 144, 165, 200, 213, 611, 625 · `keydown`: 204 · `input`: 606, 881 · `submit`: 836 · `error`: 263 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 378, 389, 400, 401. `js/window-manager.js`: `click`: 682, 854, 895 · `dblclick`: 704, 870 · `keydown`: 712, 909 · `pointerdown` / `pointermove` / `pointerup`: 734, 758, 796 · `popstate`: 924 · `resize`: 836 |
+| Veriden `createElement` ile dinamik öğe oluşturma | `js/main.js` 77–84 (yardımcı fonksiyon), 480 ve 494 (deneyim ve eğitim), 547–560 (sertifika kartı); `js/window-manager.js` 272–298 (görev çubuğu düğmesi), 338–377 (pencere iskeleti) |
+| Arama | `js/main.js` 522–536 (`matchesSearch`), 606 (arama kutusu) |
+| Filtreleme | `js/main.js` 538–545 (`getVisibleCertificates`), 611 (filtre düğmeleri) |
+| `classList` ile görünüm değiştirme | `js/main.js` 166–167 (tema), 196 (başlat menüsü), 470 (hata durumu), 510 (etkin filtre); `js/window-manager.js` 225–227 (pencere durumları) |
 
 ### JavaScript: veri
 
 | Gereksinim | Satır |
 |---|---|
-| `fetch` ve `async/await` ile veri çekme | `js/main.js` 589–606 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun Web3Forms'a gönderimi: `js/main.js` 801–830 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 421–443 (`fetchPageDocument`, `fetch` + `DOMParser`) |
-| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 467–477 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 789–798 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 770–779 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 379–418 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
-| `localStorage` | `js/main.js` 32–54 (okuma, yazma, silme); tema tercihi: 170; dil tercihi: 125–133 (`setLanguage`); form taslağı: 717–744 (gönderilemezse korunur, gönderilince 835'te silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
+| `fetch` ve `async/await` ile veri çekme | `js/main.js` 587–604 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun FormSubmit'e gönderimi: `js/main.js` 799–822 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 421–443 (`fetchPageDocument`, `fetch` + `DOMParser`) |
+| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 465–475 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 787–796 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 768–777 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 379–418 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
+| `localStorage` | `js/main.js` 30–52 (okuma, yazma, silme); tema tercihi: 168; dil tercihi: 123–131 (`setLanguage`); form taslağı: 715–742 (gönderilemezse korunur, gönderilince 827'de silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
 
 ### JavaScript: form (`js/main.js`)
 
 | Gereksinim | Satır |
 |---|---|
-| Gönderimde doğrulama (`preventDefault`) ve Web3Forms ile gönderim | 844–887 (doğrulama, gizli bot kutusu denetimi, gönderim); gizli bot kutusu: `iletisim.html` 97 |
-| Hata mesajının ilgili alanın yanında gösterilmesi | 694–702 (`showFieldError`), 704–708 (`validateField`); `iletisim.html` 79, 85 ve 94. satırlardaki hata alanları |
-| Gönderim sonucunun gösterilmesi | 760–768 (`renderSuccess`, başarılı), 770–779 (`renderSendError`, gönderilemedi: form korunur ve e-posta bağlantısı sunulur) |
+| Gönderimde doğrulama (`preventDefault`) ve FormSubmit ile gönderim | 836–879 (doğrulama, gizli bot kutusu denetimi, gönderim); gizli bot kutusu: `iletisim.html` 97 |
+| Hata mesajının ilgili alanın yanında gösterilmesi | 692–700 (`showFieldError`), 702–706 (`validateField`); `iletisim.html` 79, 85 ve 94. satırlardaki hata alanları |
+| Gönderim sonucunun gösterilmesi | 758–766 (`renderSuccess`, başarılı), 768–777 (`renderSendError`, gönderilemedi: form korunur ve e-posta bağlantısı sunulur) |
 
 ### Güvenli kodlama
 
-- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 84, 696, 765; `js/window-manager.js` 293, 361).
+- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 82, 694, 763; `js/window-manager.js` 293, 361).
 - Başka sayfadan çekilen pencere içeriği `DOMParser` ile ayrıştırılır; betik çalıştırılmaz.
 - E-posta bağlantısına eklenen kullanıcı girdisi `encodeURIComponent` ile kodlanır.
-- Kullanılan tek anahtar Web3Forms erişim anahtarıdır; tasarım gereği herkese açıktır ve yalnızca kayıtlı e-posta adresine ileti gönderebilir. Formda botlara karşı gizli bir `botcheck` kutusu bulunur.
+- Projede API anahtarı kullanılmaz; iletişim formu anahtarsız FormSubmit servisiyle çalışır. Formda botlara karşı gizli bir `botcheck` kutusu bulunur.
 
 ## Kullanılan API ve dış kaynaklar
 
 - **Veri:** Özgeçmiş verisi projedeki `data/data.json` dosyasından `fetch` ile okunur.
-- **İletişim formu:** [Web3Forms](https://web3forms.com) — mesaj `https://api.web3forms.com/submit` adresine `fetch` ile JSON olarak gönderilir ve e-postama iletilir.
+- **İletişim formu:** [FormSubmit](https://formsubmit.co) (API anahtarı gerektirmez) — mesaj `https://formsubmit.co/ajax/<e-posta>` adresine `fetch` ile JSON olarak gönderilir ve e-postama iletilir.
 - **Yazı tipleri:** Harici yazı tipi yüklenmez; sistem yazı tipleri kullanılır (`Tahoma, Verdana, "Segoe UI", sans-serif`).
 - **Tasarım:** Arayüz Windows XP'nin görünümünden esinlenmiştir; Microsoft'a ait görsel, logo ya da ad kullanılmamıştır, duvar kâğıdı ve simgeler bu proje için çizilmiştir.
 - **Görseller:** Duvar kâğıtları, simgeler, sinyal çizimleri ve site simgesi bu proje için üretilmiş SVG dosyalarıdır; fotoğraf bana aittir.
 
-İletişim formu doğrulamadan geçen mesajı Web3Forms ile e-postama gönderir. Gönderilirken düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Erişim anahtarı `js/main.js` 20. satırdaki `WEB3FORMS_ACCESS_KEY` sabitine yazılır.
+İletişim formu doğrulamadan geçen mesajı FormSubmit ile e-postama gönderir. Gönderilirken düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Gönderim adresi `js/main.js` 20. satırdaki `FORM_ENDPOINT` sabitidir.
 
 ## Yerelde çalıştırma
 

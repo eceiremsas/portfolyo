@@ -126,7 +126,7 @@ const TRANSLATIONS = {
     "form.submit": "Gönder",
     "form.sending": "Gönderiliyor…",
     "form.draftNote":
-      "Mesajın Web3Forms aracılığıyla e-postama iletilir; yazdıkların gönderene kadar bu tarayıcıda taslak olarak saklanır.",
+      "Mesajın FormSubmit aracılığıyla e-postama iletilir; yazdıkların gönderene kadar bu tarayıcıda taslak olarak saklanır.",
     "form.counter": "{count} / {max}",
     "form.error.nameRequired": "Lütfen adını ve soyadını yaz.",
     "form.error.nameShort": "Ad Soyad en az 2 karakter olmalı.",
@@ -267,7 +267,7 @@ const TRANSLATIONS = {
     "form.submit": "Send",
     "form.sending": "Sending…",
     "form.draftNote":
-      "Your message is delivered to my inbox via Web3Forms; until you send it, it is kept as a draft in this browser.",
+      "Your message is delivered to my inbox via FormSubmit; until you send it, it is kept as a draft in this browser.",
     "form.counter": "{count} / {max}",
     "form.error.nameRequired": "Please enter your full name.",
     "form.error.nameShort": "Full name must be at least 2 characters.",

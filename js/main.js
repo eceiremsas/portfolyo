@@ -16,10 +16,8 @@
   const SUPPORTED_LANGUAGES = ["tr", "en"];
   const DATA_URL = "data/data.json";
   const CONTACT_EMAIL = "eceiremsas1@gmail.com";
-  // Web3Forms erişim anahtarı tasarım gereği herkese açıktır; yalnızca kayıtlı adrese ileti gönderir.
-  const WEB3FORMS_ACCESS_KEY = "fb7b70d0-8da9-48cd-87aa-d95f5d8e7f89";
-  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-  const WEB3FORMS_KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  // FormSubmit API anahtarı istemez; mesajı adresteki e-postaya iletir.
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   const TRANSLATABLE_ATTRIBUTES = ["aria-label", "placeholder", "alt", "content"];
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -797,33 +795,27 @@
       }
     }
 
-    /** Mesajı Web3Forms ile e-postaya iletir; başarılıysa true döner. */
+    /** Mesajı FormSubmit ile e-postaya iletir; başarılıysa true döner. */
     async function sendMessage(submission) {
-      if (!WEB3FORMS_KEY_PATTERN.test(WEB3FORMS_ACCESS_KEY)) {
-        return false;
-      }
       try {
-        const response = await fetch(WEB3FORMS_ENDPOINT, {
+        const response = await fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
           },
           body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
             name: submission.name,
             email: submission.email,
             message: submission.message,
-            subject: translate("form.mailSubject", { name: submission.name }),
-            from_name: "Portfolyo iletişim formu",
-            botcheck: honeypotInput ? honeypotInput.checked : false
+            _subject: translate("form.mailSubject", { name: submission.name })
           })
         });
         if (!response.ok) {
           return false;
         }
         const result = await response.json();
-        return result.success === true;
+        return String(result.success) === "true"; // FormSubmit değeri metin olarak da döndürebilir
       } catch (sendError) {
         return false;
       }
