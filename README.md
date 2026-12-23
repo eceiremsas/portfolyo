@@ -81,7 +81,7 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Harici `.js` dosyası, satır içi olay yok | `js/prefs.js`, `js/i18n.js`, `js/window-logic.js`, `js/window-manager.js`, `js/main.js` |
-| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 144, 165, 200, 213, 611, 625 · `keydown`: 204 · `input`: 606, 881 · `submit`: 836 · `error`: 263 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 378, 389, 400, 401. `js/window-manager.js`: `click`: 682, 854, 895 · `dblclick`: 704, 870 · `keydown`: 712, 909 · `pointerdown` / `pointermove` / `pointerup`: 734, 758, 796 · `popstate`: 924 · `resize`: 836 |
+| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 144, 165, 200, 213, 611, 625 · `keydown`: 204 · `input`: 606, 888 · `submit`: 840 · `error`: 263 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 378, 389, 400, 401. `js/window-manager.js`: `click`: 682, 854, 895 · `dblclick`: 704, 870 · `keydown`: 712, 909 · `pointerdown` / `pointermove` / `pointerup`: 734, 758, 796 · `popstate`: 924 · `resize`: 836 |
 | Veriden `createElement` ile dinamik öğe oluşturma | `js/main.js` 77–84 (yardımcı fonksiyon), 480 ve 494 (deneyim ve eğitim), 547–560 (sertifika kartı); `js/window-manager.js` 272–298 (görev çubuğu düğmesi), 338–377 (pencere iskeleti) |
 | Arama | `js/main.js` 522–536 (`matchesSearch`), 606 (arama kutusu) |
 | Filtreleme | `js/main.js` 538–545 (`getVisibleCertificates`), 611 (filtre düğmeleri) |
@@ -91,21 +91,21 @@ Satır numaraları teslim edilen sürüme göredir.
 
 | Gereksinim | Satır |
 |---|---|
-| `fetch` ve `async/await` ile veri çekme | `js/main.js` 587–604 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun FormSubmit'e gönderimi: `js/main.js` 799–822 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 421–443 (`fetchPageDocument`, `fetch` + `DOMParser`) |
-| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 465–475 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 787–796 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 768–777 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 379–418 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
-| `localStorage` | `js/main.js` 30–52 (okuma, yazma, silme); tema tercihi: 168; dil tercihi: 123–131 (`setLanguage`); form taslağı: 715–742 (gönderilemezse korunur, gönderilince 827'de silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
+| `fetch` ve `async/await` ile veri çekme | `js/main.js` 587–604 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun FormSubmit'e gönderimi: `js/main.js` 802–826 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 421–443 (`fetchPageDocument`, `fetch` + `DOMParser`) |
+| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 465–475 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 790–799 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 771–780 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 379–418 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
+| `localStorage` | `js/main.js` 30–52 (okuma, yazma, silme); tema tercihi: 168; dil tercihi: 123–131 (`setLanguage`); form taslağı: 715–742 (gönderilemezse korunur, gönderilince 831'de silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
 
 ### JavaScript: form (`js/main.js`)
 
 | Gereksinim | Satır |
 |---|---|
-| Gönderimde doğrulama (`preventDefault`) ve FormSubmit ile gönderim | 836–879 (doğrulama, gizli bot kutusu denetimi, gönderim); gizli bot kutusu: `iletisim.html` 97 |
+| Gönderimde doğrulama (`preventDefault`) ve FormSubmit ile gönderim | 840–886 (doğrulama, gizli bot kutusu denetimi, gönderim); gizli bot kutusu: `iletisim.html` 97 |
 | Hata mesajının ilgili alanın yanında gösterilmesi | 692–700 (`showFieldError`), 702–706 (`validateField`); `iletisim.html` 79, 85 ve 94. satırlardaki hata alanları |
-| Gönderim sonucunun gösterilmesi | 758–766 (`renderSuccess`, başarılı), 768–777 (`renderSendError`, gönderilemedi: form korunur ve e-posta bağlantısı sunulur) |
+| Gönderim sonucunun gösterilmesi | 759–769 (`renderSuccess`, başarılı), 771–780 (`renderSendError`, gönderilemedi: form korunur ve e-posta bağlantısı sunulur) |
 
 ### Güvenli kodlama
 
-- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 82, 694, 763; `js/window-manager.js` 293, 361).
+- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 82, 694, 766; `js/window-manager.js` 293, 361).
 - Başka sayfadan çekilen pencere içeriği `DOMParser` ile ayrıştırılır; betik çalıştırılmaz.
 - E-posta bağlantısına eklenen kullanıcı girdisi `encodeURIComponent` ile kodlanır.
 - Projede API anahtarı kullanılmaz; iletişim formu anahtarsız FormSubmit servisiyle çalışır. Formda botlara karşı gizli bir `botcheck` kutusu bulunur.
@@ -118,7 +118,7 @@ Satır numaraları teslim edilen sürüme göredir.
 - **Tasarım:** Arayüz Windows XP'nin görünümünden esinlenmiştir; Microsoft'a ait görsel, logo ya da ad kullanılmamıştır, duvar kâğıdı ve simgeler bu proje için çizilmiştir.
 - **Görseller:** Duvar kâğıtları, simgeler, sinyal çizimleri ve site simgesi bu proje için üretilmiş SVG dosyalarıdır; fotoğraf bana aittir.
 
-İletişim formu doğrulamadan geçen mesajı FormSubmit ile e-postama gönderir. Gönderilirken düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa ya da 60 saniye içinde yanıt gelmezse form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Gönderim adresi `js/main.js` 20. satırdaki `FORM_ENDPOINT` sabitidir.
+İletişim formu doğrulamadan geçen mesajı FormSubmit ile e-postama gönderir. "Gönder"e basınca ziyaretçiye hemen bilgi verilir ve mesaj arka planda iletilir; bu sırada düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa ya da 60 saniye içinde yanıt gelmezse form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Gönderim adresi `js/main.js` 20. satırdaki `FORM_ENDPOINT` sabitidir.
 
 ## Yerelde çalıştırma
 

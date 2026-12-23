@@ -124,7 +124,9 @@ const TRANSLATIONS = {
     "form.email": "E-posta",
     "form.message": "Mesaj",
     "form.submit": "Gönder",
-    "form.sending": "Gönderiliyor… (bir dakika sürebilir)",
+    "form.sending": "Gönderiliyor…",
+    "form.pending.title": "Teşekkürler {name}, mesajın gönderiliyor.",
+    "form.pending.body": "Beklemen gerekmiyor; mesaj arka planda iletiliyor. Sonucu burada görebilirsin.",
     "form.draftNote":
       "Mesajın FormSubmit aracılığıyla e-postama iletilir; yazdıkların gönderene kadar bu tarayıcıda taslak olarak saklanır.",
     "form.counter": "{count} / {max}",
@@ -265,7 +267,9 @@ const TRANSLATIONS = {
     "form.email": "Email",
     "form.message": "Message",
     "form.submit": "Send",
-    "form.sending": "Sending… (may take a minute)",
+    "form.sending": "Sending…",
+    "form.pending.title": "Thank you {name}, your message is being sent.",
+    "form.pending.body": "No need to wait; it is being delivered in the background. The result will appear here.",
     "form.draftNote":
       "Your message is delivered to my inbox via FormSubmit; until you send it, it is kept as a draft in this browser.",
     "form.counter": "{count} / {max}",

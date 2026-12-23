@@ -755,13 +755,16 @@
       );
     }
 
+    /** Gönderim sürerken bilgi, tamamlanınca teşekkür mesajını gösterir. */
     function renderSuccess() {
-      if (!lastSubmission) {
+      if (!lastSubmission && !isSending) {
         successBox.hidden = true;
         return;
       }
-      successTitle.textContent = translate("form.success.title", { name: lastSubmission.name });
-      successBody.textContent = translate("form.success.body");
+      const messageKey = isSending ? "form.pending" : "form.success";
+      const visitorName = isSending ? nameInput.value.trim() : lastSubmission.name;
+      successTitle.textContent = translate(messageKey + ".title", { name: visitorName });
+      successBody.textContent = translate(messageKey + ".body");
       successBox.hidden = false;
     }
 
@@ -802,6 +805,7 @@
         // Form biçimli gövde CORS ön isteği gerektirmez; bekleme süresi kısalır.
         const response = await fetch(FORM_ENDPOINT, {
           method: "POST",
+          keepalive: true, // ziyaretçi sayfadan ayrılsa da gönderim sürer
           headers: { Accept: "application/json" },
           signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
           body: new URLSearchParams({
@@ -863,11 +867,14 @@
         return;
       }
 
+      // Servis yavaş olabilir: ziyaretçi beklemesin diye bilgi hemen gösterilir.
       lastSubmission = null;
-      renderSuccess();
       setSending(true);
+      renderSuccess();
+      successBox.scrollIntoView({ block: "nearest" });
       const sent = await sendMessage(submission);
       setSending(false);
+      renderSuccess();
 
       if (sent) {
         completeSubmission(submission);
