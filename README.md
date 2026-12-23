@@ -81,18 +81,18 @@ Satır numaraları teslim edilen sürüme göredir.
 | Gereksinim | Satır |
 |---|---|
 | Harici `.js` dosyası, satır içi olay yok | `js/prefs.js`, `js/i18n.js`, `js/window-logic.js`, `js/window-manager.js`, `js/main.js` |
-| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 146, 167, 202, 215, 613, 627 · `keydown`: 206 · `input`: 608, 889 · `submit`: 844 · `error`: 265 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 380, 391, 402, 403. `js/window-manager.js`: `click`: 633, 801, 842 · `dblclick`: 651, 817 · `keydown`: 659, 856 · `pointerdown` / `pointermove` / `pointerup`: 681, 705, 743 · `popstate`: 871 · `resize`: 783 |
-| Veriden `createElement` ile dinamik öğe oluşturma | `js/main.js` 79–86 (yardımcı fonksiyon), 482 ve 496 (deneyim ve eğitim), 549–562 (sertifika kartı); `js/window-manager.js` 240–260 (görev çubuğu düğmesi), 300–339 (pencere iskeleti) |
+| `addEventListener` ile en az 3 farklı olay | `js/main.js`: `click`: 146, 167, 202, 215, 613, 627 · `keydown`: 206 · `input`: 608, 889 · `submit`: 844 · `error`: 265 · `pointerenter` / `pointermove` / `pointerleave` / `pointercancel`: 380, 391, 402, 403. `js/window-manager.js`: `click`: 682, 854, 895 · `dblclick`: 704, 870 · `keydown`: 712, 909 · `pointerdown` / `pointermove` / `pointerup`: 734, 758, 796 · `popstate`: 924 · `resize`: 836 |
+| Veriden `createElement` ile dinamik öğe oluşturma | `js/main.js` 79–86 (yardımcı fonksiyon), 482 ve 496 (deneyim ve eğitim), 549–562 (sertifika kartı); `js/window-manager.js` 272–298 (görev çubuğu düğmesi), 338–377 (pencere iskeleti) |
 | Arama | `js/main.js` 524–538 (`matchesSearch`), 608 (arama kutusu) |
 | Filtreleme | `js/main.js` 540–547 (`getVisibleCertificates`), 613 (filtre düğmeleri) |
-| `classList` ile görünüm değiştirme | `js/main.js` 168–169 (tema), 198 (başlat menüsü), 472 (hata durumu), 512 (etkin filtre); `js/window-manager.js` 186–189 (pencere durumları) |
+| `classList` ile görünüm değiştirme | `js/main.js` 168–169 (tema), 198 (başlat menüsü), 472 (hata durumu), 512 (etkin filtre); `js/window-manager.js` 225–227 (pencere durumları) |
 
 ### JavaScript: veri
 
 | Gereksinim | Satır |
 |---|---|
-| `fetch` ve `async/await` ile veri çekme | `js/main.js` 589–606 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun Web3Forms'a gönderimi: `js/main.js` 801–830 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 383–405 (`fetchPageDocument`, `fetch` + `DOMParser`) |
-| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 467–477 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 789–798 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 770–779 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 341–380 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
+| `fetch` ve `async/await` ile veri çekme | `js/main.js` 589–606 (`loadResumeData`), kaynak: `data/data.json`; iletişim formunun Web3Forms'a gönderimi: `js/main.js` 801–830 (`sendMessage`, `fetch` POST + `async/await`); başka sayfanın penceresini çekme: `js/window-manager.js` 421–443 (`fetchPageDocument`, `fetch` + `DOMParser`) |
+| Yükleniyor ve hata durumlarının gösterilmesi | `js/main.js` 467–477 (`renderStatus`); `ozgecmis.html` 44–48. satırlar; form gönderilirken ve gönderilemeyince: `js/main.js` 789–798 (`setSending`: düğme kilitlenir, "Gönderiliyor…"), 770–779 (`renderSendError`), `iletisim.html` 104–107 (hata kutusu); pencere yüklenirken ve hata verince: `js/window-manager.js` 379–418 (yükleniyor göstergesi, hata kutusu ve "Tekrar dene") |
 | `localStorage` | `js/main.js` 32–54 (okuma, yazma, silme); tema tercihi: 170; dil tercihi: 125–133 (`setLanguage`); form taslağı: 717–744 (gönderilemezse korunur, gönderilince 835'te silinir); pencere durumu (`eis-desktop`): `js/window-manager.js` 41–55 (okuma, yazma), 129–143 (`saveState`), 953 (açılışta okuma); ilk yükleme: `js/prefs.js` |
 
 ### JavaScript: form (`js/main.js`)
@@ -105,7 +105,7 @@ Satır numaraları teslim edilen sürüme göredir.
 
 ### Güvenli kodlama
 
-- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 84, 696, 765; `js/window-manager.js` 255, 323).
+- Kullanıcı girdisi ve veri dosyasından gelen tüm metinler `textContent` ile yazılır; projede `innerHTML`, `outerHTML`, `insertAdjacentHTML` ve `document.write` kullanılmaz (`js/main.js` 84, 696, 765; `js/window-manager.js` 293, 361).
 - Başka sayfadan çekilen pencere içeriği `DOMParser` ile ayrıştırılır; betik çalıştırılmaz.
 - E-posta bağlantısına eklenen kullanıcı girdisi `encodeURIComponent` ile kodlanır.
 - Kullanılan tek anahtar Web3Forms erişim anahtarıdır; tasarım gereği herkese açıktır ve yalnızca kayıtlı e-posta adresine ileti gönderebilir. Formda botlara karşı gizli bir `botcheck` kutusu bulunur.
