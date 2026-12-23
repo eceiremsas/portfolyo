@@ -113,12 +113,12 @@ Satır numaraları teslim edilen sürüme göredir.
 ## Kullanılan API ve dış kaynaklar
 
 - **Veri:** Özgeçmiş verisi projedeki `data/data.json` dosyasından `fetch` ile okunur.
-- **İletişim formu:** [FormSubmit](https://formsubmit.co) (API anahtarı gerektirmez) — mesaj `https://formsubmit.co/ajax/<e-posta>` adresine `fetch` ile JSON olarak gönderilir ve e-postama iletilir.
+- **İletişim formu:** [FormSubmit](https://formsubmit.co) (API anahtarı gerektirmez) — mesaj `https://formsubmit.co/ajax/<e-posta>` adresine `fetch` ile gönderilir ve e-postama iletilir.
 - **Yazı tipleri:** Harici yazı tipi yüklenmez; sistem yazı tipleri kullanılır (`Tahoma, Verdana, "Segoe UI", sans-serif`).
 - **Tasarım:** Arayüz Windows XP'nin görünümünden esinlenmiştir; Microsoft'a ait görsel, logo ya da ad kullanılmamıştır, duvar kâğıdı ve simgeler bu proje için çizilmiştir.
 - **Görseller:** Duvar kâğıtları, simgeler, sinyal çizimleri ve site simgesi bu proje için üretilmiş SVG dosyalarıdır; fotoğraf bana aittir.
 
-İletişim formu doğrulamadan geçen mesajı FormSubmit ile e-postama gönderir. Gönderilirken düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Gönderim adresi `js/main.js` 20. satırdaki `FORM_ENDPOINT` sabitidir.
+İletişim formu doğrulamadan geçen mesajı FormSubmit ile e-postama gönderir. Gönderilirken düğme kilitlenir ve "Gönderiliyor…" yazar; gönderim başarısız olursa ya da 60 saniye içinde yanıt gelmezse form ve taslak korunur, mesaj ziyaretçinin e-posta uygulamasında açılacak bir bağlantı olarak da sunulur. Gönderim adresi `js/main.js` 20. satırdaki `FORM_ENDPOINT` sabitidir.
 
 ## Yerelde çalıştırma
 

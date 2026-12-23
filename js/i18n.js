@@ -124,7 +124,7 @@ const TRANSLATIONS = {
     "form.email": "E-posta",
     "form.message": "Mesaj",
     "form.submit": "Gönder",
-    "form.sending": "Gönderiliyor…",
+    "form.sending": "Gönderiliyor… (bir dakika sürebilir)",
     "form.draftNote":
       "Mesajın FormSubmit aracılığıyla e-postama iletilir; yazdıkların gönderene kadar bu tarayıcıda taslak olarak saklanır.",
     "form.counter": "{count} / {max}",
@@ -265,7 +265,7 @@ const TRANSLATIONS = {
     "form.email": "Email",
     "form.message": "Message",
     "form.submit": "Send",
-    "form.sending": "Sending…",
+    "form.sending": "Sending… (may take a minute)",
     "form.draftNote":
       "Your message is delivered to my inbox via FormSubmit; until you send it, it is kept as a draft in this browser.",
     "form.counter": "{count} / {max}",

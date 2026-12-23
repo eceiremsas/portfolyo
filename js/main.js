@@ -798,13 +798,13 @@
     /** Mesajı FormSubmit ile e-postaya iletir; başarılıysa true döner. */
     async function sendMessage(submission) {
       try {
+        const SEND_TIMEOUT_MS = 60000; // servis yavaş olabilir; süre dolunca hata kutusu çıkar
+        // Form biçimli gövde CORS ön isteği gerektirmez; bekleme süresi kısalır.
         const response = await fetch(FORM_ENDPOINT, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+          body: new URLSearchParams({
             name: submission.name,
             email: submission.email,
             message: submission.message,
