@@ -5,13 +5,10 @@
 const TRANSLATIONS = {
   tr: {
     "skip": "İçeriğe geç",
-    "brand.label": "Ece İrem Şaş — ana sayfa",
     "nav.label": "Ana gezinme",
     "nav.home": "Ana Sayfa",
     "nav.resume": "Özgeçmiş",
     "nav.contact": "İletişim",
-    "menu.open": "Menüyü aç",
-    "menu.close": "Menüyü kapat",
     "theme.toLight": "Açık temaya geç",
     "theme.toDark": "Koyu temaya geç",
     "lang.switch": "Dil: Türkçe. Switch to English",
@@ -69,7 +66,6 @@ const TRANSLATIONS = {
     "skills.languages": "Programlama Dilleri",
     "skills.tools": "Araçlar ve Teknolojiler",
     "skills.sap": "SAP (temel düzey)",
-    "projects.title": "Projeler",
     "projects.intro": "Yarışmalarda, derslerde ve kendi merakımla geliştirdiğim projelerden bazıları.",
     "projects.kids.meta": "CEN206 · Mart 2026 · Takım projesi",
     "projects.kids.desc": "Kids Activity Planner, ebeveynlerin çocuklarının okul dışı etkinliklerini tek yerden planlaması için geliştirdiğimiz bir konsol uygulaması. Kurs, spor, ödev ya da oyun saati gibi etkinlikleri her çocuk için ayrı ayrı takip etmeyi kolaylaştırıyor.",
@@ -145,13 +141,10 @@ const TRANSLATIONS = {
 
   en: {
     "skip": "Skip to content",
-    "brand.label": "Ece İrem Şaş — home",
     "nav.label": "Main navigation",
     "nav.home": "Home",
     "nav.resume": "Resume",
     "nav.contact": "Contact",
-    "menu.open": "Open menu",
-    "menu.close": "Close menu",
     "theme.toLight": "Switch to light theme",
     "theme.toDark": "Switch to dark theme",
     "lang.switch": "Language: English. Türkçeye geç",
@@ -209,7 +202,6 @@ const TRANSLATIONS = {
     "skills.languages": "Programming Languages",
     "skills.tools": "Tools and Technologies",
     "skills.sap": "SAP (basic level)",
-    "projects.title": "Projects",
     "projects.intro": "A few of the projects I have built for competitions, for courses and out of my own curiosity.",
     "projects.kids.meta": "CEN206 · March 2026 · Team project",
     "projects.kids.desc": "Kids Activity Planner is a console application we built so that parents can plan their children’s after-school activities in one place. It makes it easy to keep track of activities such as courses, sports, homework or playtime separately for each child.",
