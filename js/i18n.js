@@ -54,9 +54,6 @@ const TRANSLATIONS = {
     "hero.ctaResume": "Özgeçmişi gör",
     "hero.ctaContact": "İletişime geç",
     "hero.photoAlt": "Ece İrem Şaş'ın gülümseyen portre fotoğrafı",
-    "hero.figureAlt":
-      "Frekansı zamanla artıp azalan, frekans modülasyonlu bir sinyalin dalga biçimi çizimi",
-    "hero.figureCaption": "Şekil 01 — frekans modülasyonlu (FM) sinyal",
     "about.title": "Hakkımda",
     "about.lead":
       "Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. ASELSAN’ın düzenlediği TEKNOFEST Elektronik Harp yarışması kapsamında radyo ve sinyal işleme üzerine çalışıyor, sinyal modülasyonu sınıflandırması için yapay zekâ modelleri eğitiyorum; ayrıca siber güvenlik alanında CTF yarışmaları ve sızma testi çalışmalarıyla pratik deneyim kazanıyorum.",
@@ -197,9 +194,6 @@ const TRANSLATIONS = {
     "hero.ctaResume": "View resume",
     "hero.ctaContact": "Get in touch",
     "hero.photoAlt": "Smiling portrait photo of Ece İrem Şaş",
-    "hero.figureAlt":
-      "Waveform drawing of a frequency-modulated signal whose frequency rises and falls over time",
-    "hero.figureCaption": "Fig. 01 — frequency-modulated (FM) signal",
     "about.title": "About",
     "about.lead":
       "I am a third-year Computer Engineering student. As part of the TEKNOFEST Electronic Warfare competition organised by ASELSAN, I work on radio and signal processing and train artificial intelligence models for signal modulation classification; I also gain hands-on experience in cybersecurity through CTF competitions and penetration testing work.",

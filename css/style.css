@@ -826,52 +826,6 @@ html:not(.js) .window-controls {
   object-position: 40% 35%;
 }
 
-/* Pencereler her temada açık renkli olduğundan sinyalin açık sürümü gösterilir. */
-.signal {
-  margin-top: 16px;
-  padding: 8px;
-  background-color: #fbfbf8;
-  border: 1px solid var(--line);
-}
-
-.signal-image {
-  width: 100%;
-}
-
-.signal-dark,
-.signal.is-interactive .signal-image {
-  display: none;
-}
-
-.signal-canvas {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  cursor: crosshair;
-  touch-action: pan-y;
-}
-
-.signal-wave {
-  fill: none;
-  stroke: var(--select);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.signal-axis {
-  stroke: var(--text-muted);
-  stroke-width: 1;
-  stroke-dasharray: 2 6;
-  opacity: 0.5;
-}
-
-.signal-caption {
-  margin-top: 6px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
 /* Ayrıntılar kutusu (üniversite, bölüm, sınıf) */
 .fact-list {
   display: grid;
